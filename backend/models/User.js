@@ -16,7 +16,6 @@ const userSchema = new mongoose.Schema({
 }, {timestamps: true});
 
 
-
 // Password hashing before saving the user 
 userSchema.pre('save', async function(next) {
     if(!this.isModified('password')) 
