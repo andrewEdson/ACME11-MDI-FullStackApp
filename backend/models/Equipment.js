@@ -1,0 +1,13 @@
+const mongoose = require("mongoose");
+
+const equipmentSchema = new mongoose.Schema({
+    name: {type: String, required: true},
+    type: {type: String, required: true},
+    status: {type: String, default: 'Available'},
+    maintenanceDate: {type: Date},
+    residentID: {type: mongoose.Schema.Types.ObjectId, ref: 'Resident'},
+    location: {type: String, required: true}
+});
+
+
+module.exports = mongoose.model('Equipment', equipmentSchema);
