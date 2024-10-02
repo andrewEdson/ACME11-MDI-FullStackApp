@@ -3,8 +3,8 @@ const Eqiupment = require('../models/Equipment');
 
 const router = express.Router();
 
-// GET route to get all equipment
-router.get('/', async (req, res) => {
+// GET route to get all equipment : for context the eqiupment route is appended in server.js
+router.get('/', async (req, res) => { 
     try
     {
         const equipment = await Eqiupment.find();

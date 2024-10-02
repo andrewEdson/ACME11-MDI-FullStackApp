@@ -7,7 +7,7 @@ require('dotenv').config();
 const router = express.Router();
 
 // GET route to get all users (Admin only)
-router.get('/', async (req, res) => {
+router.get('/', async (req, res) => { // for context the user route is appended in server.js
     try {
         const users = await User.find().select('-password'); // Exclude password from results
         res.status(200).json({ 
@@ -21,7 +21,7 @@ router.get('/', async (req, res) => {
 
 // POST route to register a new user
 router.post('/register', async (req, res) => {
-    const { username, password, role, residentDetails } = req.body;
+    const { firstName, lastName, username, password, role, dateOfBirth, residentDetails } = req.body;
 
     try {
         // Check if user already exists
@@ -31,10 +31,13 @@ router.post('/register', async (req, res) => {
         }
 
         // Create a new user
-        const newUser = new User({ 
+        const newUser = new User({
+            firstName,
+            lastName,
             username, 
             password, 
-            role, 
+            role,
+            dateOfBirth, 
             residentDetails: role === 'resident' ? residentDetails : null 
         });
 
@@ -49,6 +52,7 @@ router.post('/register', async (req, res) => {
         res.status(400).json({ error: `Bad Request: ${error}` });
     }
 });
+
 
 // POST route for user login
 router.post('/login', async (req, res) => {
