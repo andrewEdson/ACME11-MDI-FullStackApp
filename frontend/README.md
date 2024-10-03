@@ -1,9 +1,9 @@
 # Getting Started with Create React App
 
 #### `Comment from ehiane`
-run :
+to start frontend run :
 ```command Line
-npm install axios
+npm start
 ```
 
 to make requests for to the node.js backend and manage API calls.
