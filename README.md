@@ -52,7 +52,12 @@ Daily standups will be conducted to track progress, identify blockers, and ensur
 At the end of each sprint, the team will conduct a sprint review to demonstrate completed work to the client and stakeholders. This will be followed by a retrospective to discuss what went well, what didn’t, and how the team can improve in the next sprint.
 
 ## **Project Milestones**
-   **Video Guide**: [Sprint 1 Video Overview](https://www.youtube.com/watch?v=J20Uh5-bNbM)
+   **Video Guide**: 
+    <a href="https://www.youtube.com/watch?v=J20Uh5-bNbM">
+  <img src="https://github.com/user-attachments/assets/b97be689-4e59-4f0d-b7a3-d3683e705d11" alt="Sprint 1 Video Overview" width="400"/>
+    </a>
+
+
 
 
 1. **Sprint 1: Initial Setup and Database Design (10/5)**
@@ -88,13 +93,16 @@ At the end of each sprint, the team will conduct a sprint review to demonstrate 
    4. **As a Manager, I want to assign roles to users so that each user has appropriate permissions in the system.**
 
    ## **Use Case and UML Diagrams**
-   - Use Case:
+   - Use Cases:
+       > Use cases can be found in pages 3 - 7 in the [Requirements and specification Document](https://github.com/Andrew-Edson/ACME11-MDI-FullStackApp/blob/main/documentation/ACME%2011%20-%20Requirements%20and%20Specification.pdf)
 
 
    - UML Diagram:
+        * ![Uml diagram](https://github.com/user-attachments/assets/4f6a6c8a-7226-4e7a-ac24-552f53f0e449)
 
 
-   - Class Diagram: 
+   - Class Diagram:
+        * ![Class Diagram](https://github.com/user-attachments/assets/d8499ce6-3bfb-4fc5-a3b9-1ff8522b729b)
 
 
    ## **System Setup and Current Status**
