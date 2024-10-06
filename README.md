@@ -52,29 +52,111 @@ Daily standups will be conducted to track progress, identify blockers, and ensur
 At the end of each sprint, the team will conduct a sprint review to demonstrate completed work to the client and stakeholders. This will be followed by a retrospective to discuss what went well, what didn’t, and how the team can improve in the next sprint.
 
 ## **Project Milestones**
-1. **Sprint 1: Initial Setup and Database Design**
-   - Define database schema using MongoDB
-   - Set up the basic structure of the React front-end and Node.js back-end
+   **Video Guide**: [Sprint 1 Video Overview](https://www.youtube.com/watch?v=J20Uh5-bNbM)
 
-2. **Sprint 2: Equipment Inventory Module**
-   - Implement features for adding, updating, and deleting equipment records
-   - Create a search functionality to locate equipment by resident or location
 
-3. **Sprint 3: Maintenance Scheduling and Notification**
-   - Develop the maintenance scheduling system
-   - Integrate notifications for upcoming maintenance
+1. **Sprint 1: Initial Setup and Database Design (10/5)**
+   ## **Project Overview**
+   The Inventory Tracking System is designed to help managers, caregivers, and maintenance supervisors efficiently manage and track adaptive equipment across facilities. This system aims to streamline the process of updating equipment status, managing equipment locations, and ensuring regular maintenance checks. The project’s goal is to provide a user-friendly interface and robust backend that addresses the needs of these user roles, ensuring transparency and efficiency in inventory management.
 
-4. **Sprint 4: Multi-Location Access and User Roles**
-   - Implement features to connect multiple locations
-   - Define access levels for different user roles
+   ## **Team Members**
+   1. Andrew Edson -    Role: Team Lead & Developer
+   2. David Hofsetz -   Role:  Developer
+   3. Ehiane Oigiagbe - Role:  Developer
 
-5. **Sprint 5: Testing and Quality Assurance**
-   - Conduct comprehensive testing of all modules
-   - Address bugs and refine the application based on feedback
+   ## **Sprint 1 Objectives**
+   The main objectives for Sprint 1 were:
+   - To establish the core functionality of user roles and permissions.
+   - Design the database structure to manage equipment details and user access.
+   - Develop and set up the backend API to manage equipment, users, and inventory.
+   - Create a user-friendly React frontend to facilitate user interactions with the system.
+   - Implement user registration and login functionality.
 
-6. **Sprint 6: Deployment and User Training**
-   - Deploy the application to the chosen cloud platform
-   - Create training materials and conduct training sessions for Milestone Decisions staff
+   ## **Requirements Gathering**
+   During our meetings with Thea Fuhs, we gathered key functional requirements for the project:
+   1. **User Roles:** Managers, Maintenance Supervisors, and Caregivers.
+      - Managers: Can add new equipment, modify equipment, assign roles, and have admin access.
+      - Maintenance Supervisors: Can update equipment status, notify caregivers and managers.
+      - Caregivers: Can view equipment details.
+   2. **Equipment Management:** Maintenance flag and notifications for each piece of equipment.
+   3. **Flexibility in Web Hosting:** Options for free or paid URL hosting.
+
+   ## **User Stories**
+   1. **As a Manager, I want to add new equipment so that I can keep track of all inventory.**
+   2. **As a Maintenance Supervisor, I want to flag equipment for maintenance so that managers and caregivers are aware of its status.**
+   3. **As a Caregiver, I want to view equipment details so that I can better assist residents.**
+   4. **As a Manager, I want to assign roles to users so that each user has appropriate permissions in the system.**
+
+   ## **Use Case and UML Diagrams**
+   - Use Case:
+
+
+   - UML Diagram:
+
+
+   - Class Diagram: 
+
+
+   ## **System Setup and Current Status**
+   At present, the client manages equipment tracking manually with spreadsheets. Our solution will automate this process, making it easier to maintain real-time updates and track maintenance schedules. The initial setup for the backend server, including API routes, MongoDB integration, and user authentication, has been completed. We are now working on connecting this backend with the React frontend.
+
+   ## **Kanban Overview**
+   We have used a Kanban board to manage our tasks for Sprint 1. Key issues include:
+   - API routes for equipment and user management.
+   - React component development for login and user registration.
+   - Database schema creation and testing.
+
+   Each team member contributed to the tasks, and the Kanban board reflects our progress, with each task tracked and assigned accordingly.
+
+   ## **Skills Learned**
+   During Sprint 1, the team developed new skills in:
+   - MongoDB integration and managing complex user roles.
+   - React frontend development, specifically in modularizing components and handling forms.
+   - Effective use of Kanban boards for task management and progress tracking.
+
+   ## **Sprint 1 Achievements**
+   - User roles and permissions have been successfully implemented.
+   - The core database schema for tracking equipment and users has been set up.
+   - Backend API endpoints for managing users and equipment are functional.
+   - A basic frontend with a user registration form has been developed.
+
+   ### **Challenges Faced**
+   - Initial difficulty in managing user roles in MongoDB.
+   - Challenges in creating responsive frontend components for different user actions.
+   - Issues with polyfills in Webpack during frontend setup.
+
+   ## **Next Steps & Retrospective**
+   ### **Next Steps:**
+   1. Continue developing the frontend, including dashboards for managers and maintenance supervisors.
+   2. Improve backend functionality for real-time equipment status updates.
+   3. Start working on notifications for equipment that require maintenance.
+   4. Add error handling and validation for all API routes.
+
+   ### **Retrospective:**
+   - **What went well:** 
+       * Requirements Gathering
+      * User Story Development
+      * UML Diagrams 
+       * We were able to set up the backend to a degree and modularize the frontend into manageable components.
+
+   - **Areas of improvement:** 
+      * Communication between frontend and backend teams needs to be more streamlined. We also need to allocate more time for testing.
+      * Team Communication
+      * Time Management
+
+   - **Here are changes we plan to implement in the next sprint:**
+      * Scheduled Bi-weekly meetings with Thea
+      * Daily Stand-up meetings in Discord
+
+   ## **Conclusion**
+   Sprint 1 successfully laid the foundation for the Inventory Tracking System. With a strong backend in place and a functioning user interface, we are well-positioned to build upon this progress in Sprint 2.
+
+   Thank you to Thea Fuhs and the rest of the stakeholders for their valuable input during this sprint.
+
+
+
+
+
 
 ## **Testing Strategy**
 The application will undergo both unit and integration testing. We will use:
