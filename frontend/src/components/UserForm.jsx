@@ -1,11 +1,11 @@
-import React, {useState} from "react";
-import InputField from "./InputField";
-import SubmitButton from "./SubmitButton";
+import React, { useState } from "react";
+import axios from "axios"; // Import axios for making HTTP requests
+import InputField from "./InputField"; // Import reusable InputField component
+import SubmitButton from "./SubmitButton"; // Import reusable SubmitButton component
 
-
-// defining the UserForm component
+// Define the UserForm component
 const UserForm = () => {
-    // using useState to manage the form's state (what the user types)
+    // State to manage the form data (user information)
     const [user, setUser] = useState({
         firstName: '',
         lastName: '',
@@ -15,111 +15,126 @@ const UserForm = () => {
         dateOfBirth: '',
     });
 
-    const [message, setMessage] = useState(''); // success/failure message
+    // State to manage success or failure messages after form submission
+    const [message, setMessage] = useState('');
 
-    // this function updates the form's state whenever the user types something
+    // Function to handle changes in the input fields
     const handleChange = (e) => {
-        const {name, value} = e.target;
+        const { name, value } = e.target;
+        // Update the state with the new value for the specific field
         setUser({
-            ...user,
-            [name]: value, // updates only the field the user id interacting with
+            ...user, // Keep the existing state
+            [name]: value, // Update only the field the user is interacting with
         });
     };
 
-    // submits form data to the backend
+    // Function to handle form submission
     const handleSubmit = async (e) => {
-        e.preventDefault(); // prevents the page from reloading
+        e.preventDefault(); // Prevent the page from reloading when the form is submitted
 
-        try{
-            const response = await fetch ('http://localhost:5000/api/users/register',
-            {
-                method: 'POST', 
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(user)
-            });
-
-            if (response.ok){
-                const data = await response.json();
+        try {
+            // Use axios to send a POST request to the server
+            const response = await axios.post('http://localhost:5000/api/users/register', user);
+            
+            // Check if the request was successful (HTTP status 200)
+            if (response.status === 200) {
+                // If successful, show a success message and log the response
                 setMessage('User registered successfully!');
-                console.log('User registered:', data);
-                window.setTimeout(() =>{
-                    window.location.reload(); // refresh after a successful submission. 
-                }, 20000); // delays for 20 seconds before refreshing the page 
-            }else{
+                console.log('User registered:', response.data);
+                
+                // Refresh the page after a delay of 20 seconds
+                window.setTimeout(() => {
+                    window.location.reload();
+                }, 20000);
+            } else {
+                // If the server response indicates a failure, show a failure message
                 console.error('Registration failed.');
                 setMessage('Registration failed. Please try again.');
-            }  
-        }catch (error) {
+            }
+        } catch (error) {
+            // Handle any errors that occurred during the HTTP request
             console.error('Error submitting form:', error);
-            setMessage('An error occured. Please try again.');
+            setMessage('An error occurred. Please try again.');
         }
     };
 
-    // what get's rendered on the screen
-    return (
-        <div>
-                    <form onSubmit={handleSubmit}>
+    // Refactored function to render the form elements
+    const renderForm = () => (
+        <form onSubmit={handleSubmit}>
+            {/* Input field for First Name */}
             <InputField
                 label="First Name"
-                type= "text"
+                type="text"
                 name="firstName"
                 value={user.firstName}
                 onChange={handleChange}
             />
-            
+
+            {/* Input field for Last Name */}
             <InputField
                 label="Last Name"
-                type= "text"
+                type="text"
                 name="lastName"
                 value={user.lastName}
                 onChange={handleChange}
             />
-            
+
+            {/* Input field for Username */}
             <InputField
                 label="Username"
-                type= "text"
+                type="text"
                 name="username"
                 value={user.username}
                 onChange={handleChange}
             />
-            
+
+            {/* Input field for Password */}
             <InputField
                 label="Password"
-                type= "text"
+                type="password"
                 name="password"
                 value={user.password}
                 onChange={handleChange}
             />
 
-            <label>Role</label>
-            <select
-            name="role"
-            value={user.role}
-            onChange={handleChange}
-            >
-            <option value="">Select Role</option>
-            <option value="admin">Admin</option>
-            <option value="resident">Resident</option>
-            </select>
-
+            {/* Dropdown selection for Role */}
             <div className="input-field">
-                <label htmlFor="dateOfBirth">Date of Birth</label>
-                <input
-                    type="date"
-                    id="dateOfBirth"
-                    name="dateOfBirth"
-                    value={user.dateOfBirth}
+                <label htmlFor="role">Role</label>
+                <select
+                    id="role"
+                    name="role"
+                    value={user.role}
                     onChange={handleChange}
-                />
-
+                >
+                    <option value="">Select Role</option>
+                    <option value="admin">Admin</option>
+                    <option value="maintenance_supervisor">Maintenance Supervisor</option>
+                    <option value="caregiver">Caregiver</option>
+                </select>
             </div>
 
+            {/* Input field for Date of Birth */}
+            <InputField
+                label="Date of Birth"
+                type="date"
+                name="dateOfBirth"
+                value={user.dateOfBirth}
+                onChange={handleChange}
+            />
+
+            {/* Submit button to submit the form */}
             <SubmitButton label="Create User" />
         </form>
-            {message && <p>{message}</p>}
-        </div>
     );
 
+    // Main return statement to render the form and message
+    return (
+        <div>
+            {renderForm()} {/* Call the renderForm function to display the form */}
+            {message && <p>{message}</p>} {/* Show success or error message if it exists */}
+        </div>
+    );
 };
 
+// Export the UserForm component so it can be used in other parts of the application
 export default UserForm;
