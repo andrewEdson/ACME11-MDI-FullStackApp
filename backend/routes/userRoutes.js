@@ -21,7 +21,7 @@ router.get('/', async (req, res) => { // for context the user route is appended 
 
 // POST route to register a new user
 router.post('/register', async (req, res) => {
-    const { firstName, lastName, username, password, role, dateOfBirth, residentDetails } = req.body;
+    const { firstName, lastName, username, password, role, dateOfBirth } = req.body;
 
     try {
         // Check if user already exists
@@ -30,15 +30,17 @@ router.post('/register', async (req, res) => {
             return res.status(400).json({ error: 'User already exists' });
         }
 
+        // Hashing the password 
+        const hashedPassword = await bcrypt.hash(password, 10);
+
         // Create a new user
         const newUser = new User({
             firstName,
             lastName,
             username, 
-            password, 
+            password: hashedPassword, 
             role,
             dateOfBirth, 
-            residentDetails: role === 'resident' ? residentDetails : null 
         });
 
         // Save the user to the database
