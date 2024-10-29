@@ -33,6 +33,7 @@ const UserForm = () => {
         e.preventDefault(); // Prevent the page from reloading when the form is submitted
 
         try {
+            console.log("Form Data:", user);
             // Use axios to send a POST request to the server
             const response = await axios.post('http://localhost:5000/api/users/register', user);
             
@@ -107,8 +108,8 @@ const UserForm = () => {
                     onChange={handleChange}
                 >
                     <option value="">Select Role</option>
-                    <option value="admin">Admin</option>
-                    <option value="maintenance_supervisor">Maintenance Supervisor</option>
+                    <option value="manager">Manager</option>
+                    <option value="maintenanceSupervisor">Maintenance Supervisor</option>
                     <option value="caregiver">Caregiver</option>
                 </select>
             </div>
