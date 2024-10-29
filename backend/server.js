@@ -8,7 +8,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use('/api/residents', require('./routes/residentRoutes'));
+app.use('/api/maintenance', require('./routes/maintenanceRoutes'));
 app.use('/api/equipments', require('./routes/equipmentRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 

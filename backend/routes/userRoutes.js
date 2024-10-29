@@ -7,7 +7,7 @@ require('dotenv').config();
 const router = express.Router();
 
 // GET route to get all users (Admin only)
-router.get('/', async (req, res) => { // for context the user route is appended in server.js
+router.get('/', async (req, res) => {
     try {
         const users = await User.find().select('-password'); // Exclude password from results
         res.status(200).json({ 
@@ -15,13 +15,13 @@ router.get('/', async (req, res) => { // for context the user route is appended 
             data: users
         });
     } catch (error) {
-        res.status(500).json({ error: `Server Error: ${error}` });
+        res.status(500).json({ error: `Server Error: ${error.message}` });
     }
 });
 
 // POST route to register a new user
 router.post('/register', async (req, res) => {
-    const { firstName, lastName, username, password, role, dateOfBirth, residentDetails } = req.body;
+    const { firstName, lastName, username, password, role, dateOfBirth } = req.body;
 
     try {
         // Check if user already exists
@@ -30,51 +30,61 @@ router.post('/register', async (req, res) => {
             return res.status(400).json({ error: 'User already exists' });
         }
 
-        // Create a new user
+        // Check that required fields are provided (optional improvement)
+        if (!firstName || !lastName || !username || !password || !role) {
+            return res.status(400).json({ error: 'All required fields must be provided.' });
+        }
+
+        // Hash the password with bcrypt
+        
+        // Create and save the new user
         const newUser = new User({
             firstName,
             lastName,
             username, 
-            password, 
             role,
             dateOfBirth, 
-            residentDetails: role === 'resident' ? residentDetails : null 
         });
 
-        // Save the user to the database
+        const hashedPassword = await bcrypt.hash(password, 10);
+        newUser.password = hashedPassword;
+
         const savedUser = await newUser.save();
 
-        res.status(200).json({
+        res.status(201).json({
             message: `User ${savedUser.username} has been registered successfully`,
             data: { username: savedUser.username, role: savedUser.role }
         });
     } catch (error) {
-        res.status(400).json({ error: `Bad Request: ${error}` });
+        res.status(500).json({ error: `Bad Request: ${error.message}` });
     }
 });
-
 
 // POST route for user login
 router.post('/login', async (req, res) => {
     const { username, password } = req.body;
 
     try {
+        // Validate that both username and password are provided
+        if (!username || !password) {
+            return res.status(400).json({ error: 'Username and password are required.' });
+        }
+
         // Check if user exists
         const user = await User.findOne({ username });
         if (!user) {
-            return res.status(400).json({ error: 'Invalid credentials' });
+            return res.status(400).json({ error: 'Username does not exist' });
         }
+        const expectedPassword = user.password;
 
-        // Check if password is correct
-        const isMatch = await user.matchPassword(password);
+        // Compare password
+        const isMatch = await bcrypt.compare(password, expectedPassword);
         if (!isMatch) {
-            return res.status(400).json({ error: 'Invalid credentials' });
+            return res.status(400).json({ error: `Invalid password` });
         }
 
-        // Generate a JWT token
-        const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, {
-            expiresIn: '1h',
-        });
+        // Generate JWT token if password is correct
+        const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
         res.status(200).json({
             message: 'Login successful',
@@ -86,7 +96,7 @@ router.post('/login', async (req, res) => {
             }
         });
     } catch (error) {
-        res.status(500).json({ error: `Server Error: ${error}` });
+        res.status(500).json({ error: `Server Error: ${error.message}` });
     }
 });
 
