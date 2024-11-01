@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import axios from "axios"; // Import axios for making HTTP requests
-import InputField from "./InputField"; // Import reusable InputField component
-import SubmitButton from "./SubmitButton"; // Import reusable SubmitButton component
+import InputField from "../InputField/InputField"; // Import reusable InputField component
+import SubmitButton from "../SubmitButton/SubmitButton"; // Import reusable SubmitButton component
 
 // Define the UserForm component
-const UserForm = () => {
+const RegisterForm = () => {
     // State to manage the form data (user information)
     const [user, setUser] = useState({
         firstName: '',
@@ -138,4 +138,4 @@ const UserForm = () => {
 };
 
 // Export the UserForm component so it can be used in other parts of the application
-export default UserForm;
+export default RegisterForm;

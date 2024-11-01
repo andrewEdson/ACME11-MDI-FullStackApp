@@ -30,8 +30,6 @@ userSchema.virtual('age').get(function (){
     return age;
 });
 
-
-
 // ensuring virtuals are included when converting documents to JSON
 userSchema.set('toJSON', {virtuals: true});
 userSchema.set('toObject', {virtuals: true});

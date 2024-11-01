@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
-import InputField from "./InputField";
-import SubmitButton from "./SubmitButton";
+import InputField from "../InputField/InputField";
+import SubmitButton from "../SubmitButton/SubmitButton";
+import './LoginForm.css';
 
 const LoginForm = () => {
     // State for storing username and password
@@ -49,7 +50,7 @@ const LoginForm = () => {
 
 
     const renderForm = () => (
-        <form onSubmit={handleLogin}>
+        <form className="login-box" onSubmit={handleLogin}>
             <h3>Login</h3>
 
             {/* Input for Username */}
@@ -76,9 +77,23 @@ const LoginForm = () => {
     );
 
     return(
-        <div>
+        <div className="login-container">
+            
+            {/* Space for Image */}
+            <div className="logo-container">
+                <div className="logo-image">
+                    <img src="/assets/Milestone Decisions. Inc.  extended logo.png" alt="logo" /> {/* TODO: replace with actual logo */}
+                </div>
+            </div>
+
             {renderForm()}
-            {message && <p>{message}</p>}
+            {message && <p className="message">{message}</p>}
+                
+            {/* Links for Register and Forgot Password */}
+            <div className="links">
+                <a href="/register">New User? Create Your Account</a><br/>
+                <a href="/forgot-password">Forgot Password? Change Password</a>
+            </div>
         </div>
     );
 };

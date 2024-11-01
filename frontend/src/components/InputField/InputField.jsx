@@ -1,8 +1,9 @@
 import React from "react";
+import "./InputField.css"
 
 const InputField = ({label, type, name, value, onChange}) =>{
     return (
-        <div>
+        <div className="input-field">
             <label>{label}</label>
             <input
                 type={type}

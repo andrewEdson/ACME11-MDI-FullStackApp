@@ -1,13 +1,13 @@
 import React from 'react';
-import UserForm from './components/UserForm';
-import LoginForm from './components/LoginForm';
+// import RegisterForm from './components/Register/RegisterForm';
+import LoginForm from './components/Login/LoginForm';
 
 function App() {
   return(
     <div className='App'>
+      {/* TODO: put company text logo */}
       <header className='App-header'>
-        <h1>User Registration Form</h1>
-        {/* <UserForm/>  */}
+        {/* <RegisterForm/>  */}
         <LoginForm/>
       </header>
     </div>
