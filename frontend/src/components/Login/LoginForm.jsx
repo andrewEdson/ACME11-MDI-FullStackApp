@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import InputField from "../InputField/InputField";
 import SubmitButton from "../SubmitButton/SubmitButton";
+import {Link} from "react-router-dom";
 import './LoginForm.css';
 
 const LoginForm = () => {
@@ -13,6 +14,7 @@ const LoginForm = () => {
 
     // State for success/failure message
     const [message, setMessage] = useState('');
+    const [messageType, setMessageType] = useState('');
 
     // Function to handle input changes
     const handleChange = (e) => {
@@ -37,14 +39,22 @@ const LoginForm = () => {
             // If login id succesful, display a message and possibly redirect
             if (response.status === 200) {
                 setMessage("Login successful!");
+                setMessageType("success");
                 console.log("User logged in:", response.data);
                 // Redirect logic if needed, e.g., redirect to a dashboard
-            } else {
-                setMessage("Login failed. Please check your credentials.");
-            }
+            } 
         } catch (error) {
             console.error("Error logging in:", error);
-            setMessage("An error occurred. Please try again.");
+            setMessageType("error");
+
+            // check if there's an error response with a specific message
+            if (error.response && error.response.data && error.response.data.message) {
+                setMessage(error.response.data.message);
+            } else
+            {
+                // If there is no specific error message, set a generic error message
+                setMessage("An error occurred. Please try again.");
+            }
         }
     };
 
@@ -82,17 +92,21 @@ const LoginForm = () => {
             {/* Space for Image */}
             <div className="logo-container">
                 <div className="logo-image">
-                    <img src="/assets/Milestone Decisions. Inc.  extended logo.png" alt="logo" /> {/* TODO: replace with actual logo */}
+                    <img src="/assets/Milestone Decisions. Inc.  extended logo.png" alt="logo" />
                 </div>
             </div>
 
             {renderForm()}
-            {message && <p className="message">{message}</p>}
+            {message && 
+                <p className={`message ${messageType}`}>
+                    {message}
+                </p>
+                }
                 
             {/* Links for Register and Forgot Password */}
             <div className="links">
-                <a href="/register">New User? Create Your Account</a><br/>
-                <a href="/forgot-password">Forgot Password? Change Password</a>
+                <Link to="/register">New User? Create Your Account</Link><br/>
+                <Link to="/forgot-password">Forgot Password? Change Password</Link>
             </div>
         </div>
     );

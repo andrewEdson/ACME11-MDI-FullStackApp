@@ -59,8 +59,16 @@
 /* Styling for message (error or success) */
 .message {
     font-size: 0.9rem;
-    color: #ff0000;
     margin-top: 1rem;
+    font-weight: bold;
+}
+
+.message.success {
+    color: green;
+}
+
+.message.error {
+    color: red;
 }
 
 /* Links below form */
