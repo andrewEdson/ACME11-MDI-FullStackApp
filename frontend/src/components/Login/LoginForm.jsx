@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import InputField from "../InputField/InputField";
 import SubmitButton from "../SubmitButton/SubmitButton";
-import {Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import './LoginForm.css';
 
 const LoginForm = () => {
@@ -15,6 +15,8 @@ const LoginForm = () => {
     // State for success/failure message
     const [message, setMessage] = useState('');
     const [messageType, setMessageType] = useState('');
+
+    const navigate = useNavigate(); // Used for programmatic navigation
 
     // Function to handle input changes
     const handleChange = (e) => {
@@ -40,9 +42,19 @@ const LoginForm = () => {
             if (response.status === 200) {
                 setMessage("Login successful!");
                 setMessageType("success");
+
+                // Redirect to dashboard after successful login
+                setTimeout(() => {
+                    navigate("/dashboard"); // Redirect to dashboard after 2 seconds
+                }, 2000);
+
                 console.log("User logged in:", response.data);
                 // Redirect logic if needed, e.g., redirect to a dashboard
-            } 
+            }
+            else {
+                setMessage("Login failed. Please check your username and/or password.");
+                setMessageType("error");
+            }
         } catch (error) {
             console.error("Error logging in:", error);
             setMessageType("error");

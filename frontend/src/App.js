@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import LoginForm from './components/Login/LoginForm';
 import RegisterForm from './components/Register/RegisterForm';
+import Dashboard from './components/Dashboard/Dashboard';
 
 //# Color Pallate: https://colorhunt.co/palette/1a1a1931511e859f3df6fcdf
 
@@ -14,6 +15,9 @@ function App() {
             {/* Default route for login */}
             <Route path="/" element={<LoginForm />} />
             
+            {/* Route for dashboard */}
+            <Route path="/dashboard" element={<Dashboard />} />
+
             {/* Route for registration page */}
             <Route path="/register" element={<RegisterForm />} />
             
