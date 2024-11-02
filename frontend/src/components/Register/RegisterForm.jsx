@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import axios from "axios"; // Import axios for making HTTP requests
 import InputField from "../InputField/InputField"; // Import reusable InputField component
 import SubmitButton from "../SubmitButton/SubmitButton"; // Import reusable SubmitButton component
-
+import './RegisterForm.css'; // Import the CSS file for styling the form
+import {Link, useNavigate} from "react-router-dom";
 // Define the UserForm component
 const RegisterForm = () => {
     // State to manage the form data (user information)
@@ -15,22 +16,39 @@ const RegisterForm = () => {
         dateOfBirth: '',
     });
 
+    const [confirmPassword, setConfirmPassword] = useState('');
+
+    const navigate = useNavigate(); // Used for programmatic navigation
+
     // State to manage success or failure messages after form submission
     const [message, setMessage] = useState('');
+    const [messageType, setMessageType] = useState('');
 
     // Function to handle changes in the input fields
     const handleChange = (e) => {
         const { name, value } = e.target;
-        // Update the state with the new value for the specific field
-        setUser({
-            ...user, // Keep the existing state
-            [name]: value, // Update only the field the user is interacting with
-        });
+
+        // Check if the field being updated is the confirmPassword field
+        if (name === 'confirmPassword') {
+            setConfirmPassword(value);
+        }
+        else {
+            // Update the state with the new value for the specific field
+            setUser({
+                ...user, // Keep the existing state
+                [name]: value, // Update only the field the user is interacting with
+            });
+        }
     };
 
     // Function to handle form submission
     const handleSubmit = async (e) => {
         e.preventDefault(); // Prevent the page from reloading when the form is submitted
+
+        if (user.password !== confirmPassword) {
+            setMessage('Passwords do not match');
+            return;
+        }
 
         try {
             console.log("Form Data:", user);
@@ -41,16 +59,18 @@ const RegisterForm = () => {
             if (response.status === 200) {
                 // If successful, show a success message and log the response
                 setMessage('User registered successfully!');
+                setMessageType('success');
                 console.log('User registered:', response.data);
                 
                 // Refresh the page after a delay of 20 seconds
                 window.setTimeout(() => {
-                    window.location.reload();
+                    navigate("/login");
                 }, 20000);
             } else {
                 // If the server response indicates a failure, show a failure message
                 console.error('Registration failed.');
                 setMessage('Registration failed. Please try again.');
+                setMessageType('error');
             }
         } catch (error) {
             // Handle any errors that occurred during the HTTP request
@@ -61,7 +81,9 @@ const RegisterForm = () => {
 
     // Refactored function to render the form elements
     const renderForm = () => (
-        <form onSubmit={handleSubmit}>
+        <form className="register-box" onSubmit={handleSubmit}>
+            <h3>Create your account </h3>
+
             {/* Input field for First Name */}
             <InputField
                 label="First Name"
@@ -98,6 +120,15 @@ const RegisterForm = () => {
                 onChange={handleChange}
             />
 
+            {/* Input field for confirm password */}
+            <InputField
+                label="Confirm Password"
+                type="password"
+                name="confirmPassword"
+                value={confirmPassword}
+                onChange={handleChange}
+            />
+
             {/* Dropdown selection for Role */}
             <div className="input-field">
                 <label htmlFor="role">Role</label>
@@ -130,9 +161,23 @@ const RegisterForm = () => {
 
     // Main return statement to render the form and message
     return (
-        <div>
+        <div className="registration-page">
+            <div className="logo-container-register">
+                <img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="app-logo" />
+            </div>
             {renderForm()} {/* Call the renderForm function to display the form */}
-            {message && <p>{message}</p>} {/* Show success or error message if it exists */}
+            
+            {/* Show success or error message if it exists */}
+            {message &&  
+                <p className={`message ${messageType}`}>
+                    {message}
+                </p>
+            }
+
+            {/* Links for Register and Forgot Password */}
+            <div className="links">
+                <Link to="/login">Already a user? Sign In</Link><br/>
+            </div>
         </div>
     );
 };
