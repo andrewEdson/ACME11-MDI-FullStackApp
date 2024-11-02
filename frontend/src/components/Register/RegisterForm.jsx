@@ -163,7 +163,7 @@ const RegisterForm = () => {
     return (
         <div className="registration-page">
             <div className="logo-container-register">
-                <img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="app-logo" />
+                <Link to="/"><img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="app-logo" /></Link>
             </div>
             {renderForm()} {/* Call the renderForm function to display the form */}
             
