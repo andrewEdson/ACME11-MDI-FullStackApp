@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import LoginForm from './components/Login/LoginForm';
 import RegisterForm from './components/Register/RegisterForm';
 import Dashboard from './components/Dashboard/Dashboard';
+import PasswordResetForm from './components/PasswordReset/PasswordResetForm';
 
 //# Color Pallate: https://colorhunt.co/palette/1a1a1931511e859f3df6fcdf
 
@@ -23,6 +24,9 @@ function App() {
 
             {/* Route for registration page */}
             <Route path="/register" element={<RegisterForm />} />
+
+            {/* Route for password reset page */}
+            <Route path="/password-reset" element={<PasswordResetForm />} />
             
             {/* Fallback route to redirect any undefined path to login */}
             <Route path="*" element={<Navigate to="/login" replace />} />
