@@ -3,8 +3,19 @@ const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
+const { check, validationResult } = require('express-validator');
 
 const router = express.Router();
+
+const validateUserRegistration = [
+    check('firstName', 'First name is required').not().isEmpty(),
+    check('lastName', 'Last name is required').not().isEmpty(),
+    check('username', 'Username is required').not().isEmpty(),
+    check('password', 'Password is required').not().isEmpty(),
+    check('email', 'Email is required').isEmail(),
+    check('role', 'Role is required').not().isEmpty(),
+    check('dateOfBirth', 'Date of birth is required').not().isEmpty(),
+];
 
 // GET route to get all users (Admin only)
 router.get('/', async (req, res) => {
@@ -20,8 +31,14 @@ router.get('/', async (req, res) => {
 });
 
 // POST route to register a new user
-router.post('/register', async (req, res) => {
+router.post('/register', validateUserRegistration, async (req, res) => {
     const { firstName, lastName, username, password, role, dateOfBirth } = req.body;
+
+    // Validate the request body
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
 
     try {
         // Check if user already exists

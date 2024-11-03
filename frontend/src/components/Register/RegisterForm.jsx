@@ -11,6 +11,7 @@ const RegisterForm = () => {
         firstName: '',
         lastName: '',
         username: '',
+        email: '',
         role: '',
         password: '',
         dateOfBirth: '',
@@ -109,6 +110,15 @@ const RegisterForm = () => {
                 name="username"
                 value={user.username}
                 onChange={handleChange}
+            />
+
+            <InputField
+                label="Email Address"
+                type="email"
+                name="email"
+                value={user.email}
+                onChange={(e) => setUser({ ...user, email: e.target.value })}
+                required
             />
 
             {/* Input field for Password */}
