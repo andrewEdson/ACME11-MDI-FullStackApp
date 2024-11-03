@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import LoginForm from './components/Login/LoginForm';
 import RegisterForm from './components/Register/RegisterForm';
 import Dashboard from './components/Dashboard/Dashboard';
@@ -14,9 +14,12 @@ function App() {
       <div className="App">
         <header className="App-header">
           <Routes>
-            {/* Default route for login */}
-            <Route path="/" element={<LoginForm />} />
-            
+            {/* Explicit route for login */}
+            <Route path="/login" element={<LoginForm />} />
+
+            {/* Default route that redirects to login */}
+            <Route path="/" element={<Navigate to="/login" replace />} />
+                        
             {/* Route for dashboard */}
             <Route path="/dashboard" element={<Dashboard />} />
 
@@ -24,7 +27,7 @@ function App() {
             <Route path="/register" element={<RegisterForm />} />
             
             {/* Fallback route to redirect any undefined path to login */}
-            <Route path="*" element={<LoginForm />} />
+            <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>
         </header>
       </div>
