@@ -13,6 +13,8 @@ const userSchema = new mongoose.Schema({
         enum: ['manager', 'maintenanceSupervisor', 'caregiver'],
         required: true
     },
+    resetPasswordToken: {type: String},
+    resetPasswordExpires: {type: Date},
 }, {timestamps: true});
 
 
