@@ -126,8 +126,8 @@ router.post("/reset-password-request", async (req, res) => {
     const { email } = req.body;
     
     try {
-
         const user = await User.findOne({email});
+        
         if (!user) {
             return res.status(400).json({ error: 'User not found' });
         }
@@ -157,7 +157,7 @@ router.post("/reset-password-request", async (req, res) => {
 // Email sending function
 async function sendResetEmail(email, resetUrl) {
     const transporter = nodemailer.createTransport({
-        service: 'Gmail',
+        service: process.env.EMAIL_SERVICE,
         auth: {
             user: process.env.EMAIL_USERNAME,
             pass: process.env.EMAIL_PASSWORD,
@@ -165,7 +165,7 @@ async function sendResetEmail(email, resetUrl) {
     });
 
     const mailOptions = {
-        from: process.env.EMAIL_USERNAME,
+        from: `"no-reply@MilestonesInventoryApp.com" <${process.env.EMAIL_USERNAME}>`, // won't actually reflect my actual email address
         to: email,
         subject: 'Password Reset Request',
         text: `Click on the link below to reset your password:\n${resetUrl}`,

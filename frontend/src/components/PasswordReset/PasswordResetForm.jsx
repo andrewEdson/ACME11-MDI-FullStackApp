@@ -55,7 +55,7 @@ const PasswordResetForm = () => {
                 required
             />
             <div className="form-group">
-                <SubmitButton label="Send Reset Link" />
+                <SubmitButton label="Send Link" />
             </div>
         </form>
     );
