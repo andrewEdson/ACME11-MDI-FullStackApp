@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import axios from "axios";
 import InputField from "../InputField/InputField";
 import SubmitButton from "../SubmitButton/SubmitButton";
 import {Link, useNavigate} from "react-router-dom";
 import './LoginForm.css';
+import { UserContext } from "../Contexts/UserContext";
 
 const LoginForm = () => {
     // State for storing username and password
@@ -15,6 +16,7 @@ const LoginForm = () => {
     // State for success/failure message
     const [message, setMessage] = useState('');
     const [messageType, setMessageType] = useState('');
+    const {setUser} = useContext(UserContext); // Get the setUser function from the UserContext
 
     const navigate = useNavigate(); // Used for programmatic navigation
 
@@ -40,6 +42,11 @@ const LoginForm = () => {
 
             // If login id succesful, display a message and possibly redirect
             if (response.status === 200) {
+                const userData = response.data.user;
+                // store the user data in local storage, or context as needed.
+                sessionStorage.setItem("user", JSON.stringify(userData));
+                setUser(userData); // Set the user data in the context
+
                 setMessage("Login successful!");
                 setMessageType("success");
 
