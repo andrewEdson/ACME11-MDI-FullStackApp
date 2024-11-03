@@ -48,6 +48,7 @@ const RegisterForm = () => {
 
         if (user.password !== confirmPassword) {
             setMessage('Passwords do not match');
+            setMessageType('error');
             return;
         }
 
