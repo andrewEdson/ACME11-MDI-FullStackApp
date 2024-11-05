@@ -34,7 +34,7 @@ router.get('/', async (req, res) => {
 
 // POST route to register a new user
 router.post('/register', validateUserRegistration, async (req, res) => {
-    const { firstName, lastName, username, password, role, dateOfBirth } = req.body;
+    const { firstName, lastName, username, email, password, role, dateOfBirth } = req.body;
 
     // Validate the request body
     const errors = validationResult(req);
@@ -60,7 +60,8 @@ router.post('/register', validateUserRegistration, async (req, res) => {
         const newUser = new User({
             firstName,
             lastName,
-            username, 
+            username,
+            email,
             role,
             dateOfBirth, 
         });
@@ -127,9 +128,11 @@ router.post("/reset-password-request", async (req, res) => {
     
     try {
         const user = await User.findOne({email});
+
+        console.log(user);
         
         if (!user) {
-            return res.status(400).json({ error: 'User not found' });
+            return res.status(404).json({ error: 'User not found' });
         }
 
         // Generate a password reset token

@@ -4,6 +4,7 @@ import axios from "axios";
 import "./PasswordResetForm.css";
 import InputField from "../InputField/InputField";
 import SubmitButton from "../SubmitButton/SubmitButton";
+// const User = require('../../User');
 
 const PasswordResetForm = () => {
     const [email, setEmail] = useState("");
@@ -30,15 +31,32 @@ const PasswordResetForm = () => {
                 // Optional: Redirect to the login page after a short delay
                 setTimeout(() => {
                     navigate("/login");
-                }, 3000);
+                }, 5000);
             } else {
                 // If the server responds with a non-200 status, display error message
                 setMessage("Failed to send password reset link. Please try again.");
                 setMessageType("error");
             }
         } catch (error) {
+
+            // I set the 404 status code for user not found in the backend
+            const userNotFoundCode = Number(404);
+            if (error.response.status === userNotFoundCode) { 
+                setMessage(error.response.data.error || "No user found with that email address.");
+                setMessageType("error");
+            }else
+            {
+                setMessage("An unexpected error occurred. Please try again.");
+                setMessageType("error");
+            }
+
+
+            console.log(error.response.status, typeof(error.response.status), typeof(userNotFoundCode));
+            console.log("Error Status:", error.response.status);
+            console.log("Error Data:", error.response.data);
+
             // Handle errors, e.g., if email is not registered or there's a network issue
-            setMessage(error.response?.data?.message || "An error occurred. Please try again.");
+            setMessage(error.response.data.message);
             setMessageType("error");
         }
     };
