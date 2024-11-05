@@ -58,7 +58,7 @@ const RegisterForm = () => {
             const response = await axios.post('http://localhost:5000/api/users/register', user);
             
             // Check if the request was successful (HTTP status 200)
-            if (response.status === 200) {
+            if (response.status === 201) {
                 // If successful, show a success message and log the response
                 setMessage('User registered successfully!');
                 setMessageType('success');
