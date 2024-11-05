@@ -1,0 +1,118 @@
+/* Centering the entire register form container */
+.registration-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f4f6f8;
+    position: relative;
+}
+
+/* Logo container styling */
+.logo-container-register {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 221px;
+    height: 65.542px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.logo-container-register img {
+    width: 100%;
+    height: inherit;
+    object-fit: cover;
+}
+
+/* Styling for the main register box */
+.register-box {
+    width: 380px;
+    padding: 2rem;
+    background-color: #fff;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Title styling */
+.register-box h3 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+
+/* Styling for input fields */
+.input-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.input-field label {
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 0.3rem;
+}
+
+.input-field input,
+.input-field select {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Styling for submit button */
+.register-box button[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.register-box button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Styling for error or success message */
+.message {
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.error {
+    color: #ff0000;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.success {
+    color: #28a745;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+
+
+/* Links below form */
+.register-box .links {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.register-box .links a {
+    color: #007bff;
+    text-decoration: underline;
+    margin: 0 5px;
+}
