@@ -1,6 +1,6 @@
 /* Styling for the submit button */
 .submit-button {
-    width: 25%;
+    width: fit-content;
     padding: 0.7rem;
     font-size: 0.9rem;
     color: #fff;

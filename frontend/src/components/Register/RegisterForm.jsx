@@ -11,6 +11,7 @@ const RegisterForm = () => {
         firstName: '',
         lastName: '',
         username: '',
+        email: '',
         role: '',
         password: '',
         dateOfBirth: '',
@@ -47,6 +48,7 @@ const RegisterForm = () => {
 
         if (user.password !== confirmPassword) {
             setMessage('Passwords do not match');
+            setMessageType('error');
             return;
         }
 
@@ -111,6 +113,15 @@ const RegisterForm = () => {
                 onChange={handleChange}
             />
 
+            <InputField
+                label="Email Address"
+                type="email"
+                name="email"
+                value={user.email}
+                onChange={(e) => setUser({ ...user, email: e.target.value })}
+                required
+            />
+
             {/* Input field for Password */}
             <InputField
                 label="Password"
@@ -163,7 +174,7 @@ const RegisterForm = () => {
     return (
         <div className="registration-page">
             <div className="logo-container-register">
-                <img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="app-logo" />
+                <Link to="/"><img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="app-logo" /></Link>
             </div>
             {renderForm()} {/* Call the renderForm function to display the form */}
             
