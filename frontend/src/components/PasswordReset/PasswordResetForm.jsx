@@ -39,25 +39,17 @@ const PasswordResetForm = () => {
             }
         } catch (error) {
 
-            // I set the 404 status code for user not found in the backend
             const userNotFoundCode = Number(404);
+
             if (error.response.status === userNotFoundCode) { 
-                setMessage(error.response.data.error || "No user found with that email address.");
+                setMessage("No user found with that email address.");
                 setMessageType("error");
-            }else
-            {
-                setMessage("An unexpected error occurred. Please try again.");
+            }
+            else {
+                setMessage("An error occurred. Please try again.");
                 setMessageType("error");
             }
 
-
-            console.log(error.response.status, typeof(error.response.status), typeof(userNotFoundCode));
-            console.log("Error Status:", error.response.status);
-            console.log("Error Data:", error.response.data);
-
-            // Handle errors, e.g., if email is not registered or there's a network issue
-            setMessage(error.response.data.message);
-            setMessageType("error");
         }
     };
 
