@@ -4,12 +4,14 @@ import LoginForm from './components/Login/LoginForm';
 import RegisterForm from './components/Register/RegisterForm';
 import Dashboard from './components/Dashboard/Dashboard';
 import PasswordResetForm from './components/PasswordReset/PasswordResetForm';
+import { UserProvider } from './components/Contexts/UserContext';
 
 //# Color Pallate: https://colorhunt.co/palette/1a1a1931511e859f3df6fcdf
 
 function App() {
   return (
-    <Router>
+    <UserProvider> {/* Wrap the entire app with the UserProvider context */}
+      <Router>
       <div className="App">
         <header className="App-header">
           <Routes>
@@ -34,6 +36,7 @@ function App() {
         </header>
       </div>
     </Router>
+    </UserProvider>
   );
 }
 
