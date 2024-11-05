@@ -19,6 +19,25 @@ router.get('/', async (req, res) => {
     }
 });
 
+// GET route to filter equipment by residentID and location
+router.get('/filter', async (req, res) => {
+    try {
+        const { residentID, location } = req.query;
+        
+        const filter = {};
+        if (residentID) filter.residentID = residentID;
+        if (location) filter.location = location;
+        
+        const filteredEquipment = await Equipment.find(filter);
+        
+        res.status(200).json({
+            message: 'Filtered equipment retrieved successfully',
+            data: filteredEquipment
+        });
+    } catch (error) {
+        res.status(500).json({ error: `Server Error: ${error.message}` });
+    }
+});
 
 // POST route to add new equipment
 router.post('/addEquipment', async (req, res) =>{
