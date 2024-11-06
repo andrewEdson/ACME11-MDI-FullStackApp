@@ -46,7 +46,7 @@ Here's what we'd like to improve:
    * We need to meet more often, as this sprint we were much busier with other classes/errands that we didn't get to meet in person as much to code/plan things out.
   
 Here are changes we plan to implement in the next sprint:
-   * Finish all unfinished issues (finish dashboard UI)
+   * Finish all unfinished sprint 1 issues (finish dashboard UI & logout)
    * Review and merge all 'in review' issues
    * Add more filtering options
    * Begin implementing maintenence system
