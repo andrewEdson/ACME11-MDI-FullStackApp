@@ -37,7 +37,7 @@ const AddEquipmentForm = () => {
         try {
             console.log("Form Data:", equipment);
             // Use axios to send a POST request to the server
-            const response = await axios.post('http://localhost:5000/api/equipment', equipment);
+            const response = await axios.post('http://localhost:5000/api/equipments/addEquipment', equipment);
             
             // Check if the request was successful (HTTP status 200)
             if (response.status === 200) {
