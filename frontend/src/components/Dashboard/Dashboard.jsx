@@ -7,6 +7,19 @@ const Dashboard = () => {
     const [welcomeUser, setWelcomeUser] = useState(user);
     const [equipment, setEquipment] = useState([]); 
     const [filters, setFilters] = useState({ residentID: '', location: '' }); 
+// Fetch all equipment function
+    const fetchAllEquipment = async () => {
+        try {
+            const response = await axios.get('http://localhost:5000/api/equipments');
+            setEquipment(response.data.data);
+            if (equipment.length !== 0)
+            {
+                setWelcomeUser("storedUser");
+            }
+        } catch (error) {
+            console.error('Error fetching equipment:', error);
+        }
+    }; 
 
     useEffect(() => {
         // if user is not in context, check session storage
@@ -16,20 +29,10 @@ const Dashboard = () => {
         }
     }, [user]);
 
-    // Fetch all equipment function
-    const fetchAllEquipment = async () => {
-        try {
-            const response = await axios.get('/api/equipment');
-            setEquipment(response.data.data); 
-        } catch (error) {
-            console.error('Error fetching equipment:', error);
-        }
-    };
-
     // fetch filtered equipment
     const filterEquipment = async () => {
         try {
-            const response = await axios.get('/api/equipment/filter', { params: filters });
+            const response = await axios.get('http://localhost:5000/api/equipments/filter', { params: filters });
             setEquipment(response.data.data);
         } catch (error) {
             console.error('Error filtering equipment:', error);
@@ -52,7 +55,7 @@ const Dashboard = () => {
                     <img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="logo" />
                 </div>
             </div>
-
+            <p>Welcome, {welcomeUser ? welcomeUser.username : "Guest"}</p>
             <h1>Equipment List</h1>
 
             {/* Filter inputs */}

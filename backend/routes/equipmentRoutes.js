@@ -1,5 +1,5 @@
 const express = require('express');
-const Eqiupment = require('../models/Equipment');
+const Equipment = require('../models/Equipment');
 
 const router = express.Router();
 
@@ -7,7 +7,7 @@ const router = express.Router();
 router.get('/', async (req, res) => { 
     try
     {
-        const equipment = await Eqiupment.find();
+        const equipment = await Equipment.find();
         res.status(200).json({ 
             message: 'Equipment(s) revieved successfully', 
             data: equipment
@@ -42,7 +42,7 @@ router.get('/filter', async (req, res) => {
 // POST route to add new equipment
 router.post('/addEquipment', async (req, res) =>{
     try{
-        const newEquipment = new Eqiupment(req.body);
+        const newEquipment = new Equipment(req.body);
         const savedEquipment = await newEquipment.save();
         res.status(200).json({
             message: `new Equipment ${newEquipment.name} has been added successfully`,
