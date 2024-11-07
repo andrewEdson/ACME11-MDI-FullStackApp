@@ -29,7 +29,7 @@ router.post('/addEquipment', async (req, res) =>{
                                                            {status: newEquipment.status});
         
         if(doesEquipmentExist){
-            return res.status(409).json({error: 'Equipment already exists'});
+            return res.status(409).json({error: 'Equipment already exists. Please enter a new equipment.'});
         }
 
         await newEquipment.save();

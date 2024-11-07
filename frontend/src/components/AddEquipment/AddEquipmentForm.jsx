@@ -52,7 +52,7 @@ const AddEquipmentForm = () => {
         } catch (error) {
             console.error("Error adding equipment:", error);
             if (error.response.status === 409) {
-                setMessage('Equipment already exists');
+                setMessage(`${error.response.data.error}`);
                 setMessageType('error');
             } else {
                 setMessage('Failed to add equipment');
