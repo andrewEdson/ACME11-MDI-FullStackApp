@@ -24,7 +24,9 @@ router.get('/', async (req, res) => {
 router.post('/addEquipment', async (req, res) =>{
     try{
         const newEquipment = new Eqiupment(req.body);
-        const doesEquipmentExist = await Eqiupment.findOne({name: newEquipment.name}, {location: newEquipment.location});
+        const doesEquipmentExist = await Eqiupment.findOne({name: newEquipment.name}, 
+                                                           {location: newEquipment.location}, 
+                                                           {status: newEquipment.status});
         
         if(doesEquipmentExist){
             return res.status(409).json({error: 'Equipment already exists'});
