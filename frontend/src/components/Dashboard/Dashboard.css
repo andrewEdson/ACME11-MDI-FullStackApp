@@ -23,3 +23,20 @@
     object-fit: cover;
     border-radius: 8px;
 }
+.logout-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.logout-button:hover {
+    background-color: #444;
+}

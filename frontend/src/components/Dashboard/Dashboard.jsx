@@ -1,6 +1,9 @@
 import React, {useContext, useEffect, useState} from 'react';
 import axios from 'axios';
 import { UserContext } from '../Contexts/UserContext';
+import { useNavigate } from 'react-router-dom';
+import './Dashboard.css';
+import Alert from '../Alert/Alert';
 
 const Dashboard = () => {
     const { user } = useContext(UserContext); // Get the user data from the UserContext
@@ -20,6 +23,24 @@ const Dashboard = () => {
             console.error('Error fetching equipment:', error);
         }
     }; 
+  
+    const { logout } = useContext(UserContext);
+    const navigate = useNavigate();
+    const [showAlert, setShowAlert] = useState(false);
+
+    const handleLogout = () => {
+        logout();
+        setShowAlert(true);
+        
+        if (showAlert) {
+            const timeout = setTimeout(() => {
+                setShowAlert(false);
+                navigate('/login');
+            }, 1750);
+
+            return () => clearTimeout(timeout);
+        }
+    };
 
     useEffect(() => {
         // if user is not in context, check session storage
@@ -47,6 +68,17 @@ const Dashboard = () => {
             [name]: value
         });
     };
+  
+   useEffect(() => {
+        if (showAlert) {
+            const timeout = setTimeout(() => {
+                setShowAlert(false);
+                navigate('/login');
+            }, 1750);
+
+            return () => clearTimeout(timeout);
+        }
+    }, [showAlert , navigate]);
 
     return (
         <div className="dashboard-container">
@@ -55,6 +87,15 @@ const Dashboard = () => {
                     <img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="logo" />
                 </div>
             </div>
+            {
+                showAlert && (
+                    <Alert 
+                        message= "You have been logged out." 
+                        type="info" // can be 'success', 'error', 'warning', or 'info'
+                        onClose={() => setShowAlert(false)} 
+                    />
+            )}
+            
             <p>Welcome, {welcomeUser ? welcomeUser.username : "Guest"}</p>
             <h1>Equipment List</h1>
 
@@ -90,8 +131,12 @@ const Dashboard = () => {
                     </li>
                 ))}
             </ul>
-        </div>
-    );
+
+          <button className='logout-button' onClick={handleLogout}>Logout</button>
+      </div>
+  
+  );
+    
 };
 
 export default Dashboard;

@@ -125,7 +125,7 @@ const LoginForm = () => {
             {/* Links for Register and Forgot Password */}
             <div className="links">
                 <Link to="/register">New User? Create Your Account</Link><br/>
-                <Link to="/forgot-password">Forgot Password? Change Password</Link>
+                <Link to="/password-reset">Forgot Password? Change Password</Link>
             </div>
         </div>
     );
