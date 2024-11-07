@@ -6,10 +6,14 @@ import './Dashboard.css';
 import Alert from '../Alert/Alert';
 
 const Dashboard = () => {
-    const { user } = useContext(UserContext); // Get the user data from the UserContext
+    const { user, logout } = useContext(UserContext); // Get the user data from the UserContext
     const [welcomeUser, setWelcomeUser] = useState(user);
     const [equipment, setEquipment] = useState([]); 
-    const [filters, setFilters] = useState({ residentID: '', location: '' }); 
+    const [filters, setFilters] = useState({ residentID: '', location: '' });
+    const [showLoginAlert, setShowLoginAlert] = useState(true);
+    const [showLogoutAlert, setShowLogoutAlert] = useState(false);
+    const navigate = useNavigate();
+
 // Fetch all equipment function
     const fetchAllEquipment = async () => {
         try {
@@ -23,18 +27,26 @@ const Dashboard = () => {
             console.error('Error fetching equipment:', error);
         }
     }; 
-  
-    const { logout } = useContext(UserContext);
-    const navigate = useNavigate();
-    const [showAlert, setShowAlert] = useState(false);
 
+    // login alert trigger
+    useEffect(() => {
+        if (showLoginAlert)
+        {
+            const timeout = setTimeout(() =>{
+                setShowLoginAlert(false);
+            }, 3000) // hide the alert after 3 seconds
+
+            return () => clearTimeout(timeout);
+        }
+    }, [showLoginAlert]);
+
+    // logout alert trigger
     const handleLogout = () => {
         logout();
-        setShowAlert(true);
-        
-        if (showAlert) {
+        setShowLogoutAlert(true);
+        if (showLogoutAlert) {
             const timeout = setTimeout(() => {
-                setShowAlert(false);
+                setShowLogoutAlert(false);
                 navigate('/login');
             }, 1750);
 
@@ -68,17 +80,6 @@ const Dashboard = () => {
             [name]: value
         });
     };
-  
-   useEffect(() => {
-        if (showAlert) {
-            const timeout = setTimeout(() => {
-                setShowAlert(false);
-                navigate('/login');
-            }, 1750);
-
-            return () => clearTimeout(timeout);
-        }
-    }, [showAlert , navigate]);
 
     return (
         <div className="dashboard-container">
@@ -88,15 +89,23 @@ const Dashboard = () => {
                 </div>
             </div>
             {
-                showAlert && (
+                showLogoutAlert && (
                     <Alert 
                         message= "You have been logged out." 
                         type="info" // can be 'success', 'error', 'warning', or 'info'
-                        onClose={() => setShowAlert(false)} 
+                        onClose={() => setShowLogoutAlert(false)} 
                     />
             )}
             
-            <p>Welcome, {welcomeUser ? welcomeUser.username : "Guest"}</p>
+            {
+                showLoginAlert && (
+                    <Alert 
+                        message={`Welcome, ${welcomeUser.username}!`}
+                        type="success" // can be 'success', 'error', 'warning', or 'info'
+                        onClose={() => setShowLoginAlert(false)} 
+                    />
+            )}
+            
             <h1>Equipment List</h1>
 
             {/* Filter inputs */}
