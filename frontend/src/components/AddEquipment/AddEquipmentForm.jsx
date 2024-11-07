@@ -3,7 +3,7 @@ import axios from "axios"; // Import axios for making HTTP requests
 import InputField from "../InputField/InputField"; // Import reusable InputField component
 import SubmitButton from "../SubmitButton/SubmitButton"; // Import reusable SubmitButton component
 import './AddEquipment.css'; // Import the CSS file for styling the form
-import {Link, useNavigate} from "react-router-dom";
+import {Link} from "react-router-dom";
 
 // Define the UserForm component
 const AddEquipmentForm = () => { 
@@ -15,7 +15,6 @@ const AddEquipmentForm = () => {
         location: '',
     });
 
-    const navigate = useNavigate(); // Used for programmatic navigation
 
     // State to manage success or failure messages after form submission
     const [message, setMessage] = useState('');
@@ -44,7 +43,7 @@ const AddEquipmentForm = () => {
                 setMessage('Equipment added successfully');
                 setMessageType('success');
                 setTimeout(() => {
-                    navigate('/equipment');
+                    window.location.reload(); // Redirect to the add equipment page
                 }, 2000);
             } else {
                 setMessage('Failed to add equipment');
@@ -52,8 +51,13 @@ const AddEquipmentForm = () => {
             }
         } catch (error) {
             console.error("Error adding equipment:", error);
-            setMessage('Failed to add equipment');
-            setMessageType('error');
+            if (error.response.status === 409) {
+                setMessage('Equipment already exists');
+                setMessageType('error');
+            } else {
+                setMessage('Failed to add equipment');
+                setMessageType('error');
+            }
         }
     }; 
 
