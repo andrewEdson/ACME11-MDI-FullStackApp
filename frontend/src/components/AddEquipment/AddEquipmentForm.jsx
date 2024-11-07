@@ -3,7 +3,7 @@ import axios from "axios"; // Import axios for making HTTP requests
 import InputField from "../InputField/InputField"; // Import reusable InputField component
 import SubmitButton from "../SubmitButton/SubmitButton"; // Import reusable SubmitButton component
 import './AddEquipment.css'; // Import the CSS file for styling the form
-import {Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 
 // Define the UserForm component
 const AddEquipmentForm = () => { 
@@ -19,6 +19,8 @@ const AddEquipmentForm = () => {
     // State to manage success or failure messages after form submission
     const [message, setMessage] = useState('');
     const [messageType, setMessageType] = useState('');
+    const navigate = useNavigate();
+
 
     // Function to handle changes in the input fields
     const handleChange = (e) => {
@@ -27,7 +29,11 @@ const AddEquipmentForm = () => {
             ...equipment, // Keep the existing state
             [name]: value, // Update only the field the user is interacting with
         });
-    }; 
+    };
+
+    const handleBack = () => {
+        navigate(-1);
+    };
 
     // Function to handle form submission
     const handleSubmit = async (e) => {
@@ -115,6 +121,7 @@ const AddEquipmentForm = () => {
                     {message}
                 </p>
             }
+            <button className="back-button" onClick={handleBack}>Back</button>
         </div>
     );
 

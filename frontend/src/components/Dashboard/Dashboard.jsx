@@ -1,68 +1,71 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { UserContext } from '../Contexts/UserContext';
 import { useNavigate } from 'react-router-dom';
 import './Dashboard.css';
 import Alert from '../Alert/Alert';
+import EquipmentCard from '../EquipmentCard/EquipmentCard';
 
 const Dashboard = () => {
-    const { user, logout } = useContext(UserContext); // Get the user data from the UserContext
+    const { user, logout } = useContext(UserContext);
     const [welcomeUser, setWelcomeUser] = useState(user);
-    const [equipment, setEquipment] = useState([]); 
+    const [equipment, setEquipment] = useState([]);
     const [filters, setFilters] = useState({ residentID: '', location: '' });
     const [showLoginAlert, setShowLoginAlert] = useState(true);
     const [showLogoutAlert, setShowLogoutAlert] = useState(false);
     const navigate = useNavigate();
 
-// Fetch all equipment function
+    // Fetch all equipment function
     const fetchAllEquipment = async () => {
         try {
             const response = await axios.get('http://localhost:5000/api/equipments');
             setEquipment(response.data.data);
-            if (equipment.length !== 0)
-            {
+            if (equipment.length !== 0) {
                 setWelcomeUser("storedUser");
             }
         } catch (error) {
             console.error('Error fetching equipment:', error);
         }
-    }; 
+    };
 
-    // login alert trigger
+    // Login alert trigger
     useEffect(() => {
-        if (showLoginAlert)
-        {
-            const timeout = setTimeout(() =>{
+        if (showLoginAlert) {
+            const timeout = setTimeout(() => {
                 setShowLoginAlert(false);
-            }, 3000) // hide the alert after 3 seconds
+            }, 3000); // Hide the alert after 3 seconds
 
             return () => clearTimeout(timeout);
         }
     }, [showLoginAlert]);
 
-    // logout alert trigger
+    // Logout function and trigger logout alert
     const handleLogout = () => {
         logout();
         setShowLogoutAlert(true);
+    };
+
+    // Redirect to login after showing logout alert
+    useEffect(() => {
         if (showLogoutAlert) {
             const timeout = setTimeout(() => {
                 setShowLogoutAlert(false);
                 navigate('/login');
-            }, 1750);
+            }, 1750); // Redirect after alert displays for 1.75 seconds
 
             return () => clearTimeout(timeout);
         }
-    };
+    }, [showLogoutAlert, navigate]);
 
+    // Check session storage for user on component mount
     useEffect(() => {
-        // if user is not in context, check session storage
         if (!user) {
             const storedUser = JSON.parse(sessionStorage.getItem("user"));
             setWelcomeUser(storedUser);
         }
     }, [user]);
 
-    // fetch filtered equipment
+    // Fetch filtered equipment
     const filterEquipment = async () => {
         try {
             const response = await axios.get('http://localhost:5000/api/equipments/filter', { params: filters });
@@ -81,6 +84,11 @@ const Dashboard = () => {
         });
     };
 
+    // Navigate to Add Equipment page
+    const goToAddEquipment = () => {
+        navigate('/add-equipment');
+    };
+
     return (
         <div className="dashboard-container">
             <div className="dashboard-logo-container">
@@ -88,24 +96,21 @@ const Dashboard = () => {
                     <img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="logo" />
                 </div>
             </div>
-            {
-                showLogoutAlert && (
-                    <Alert 
-                        message= "You have been logged out." 
-                        type="info" // can be 'success', 'error', 'warning', or 'info'
-                        onClose={() => setShowLogoutAlert(false)} 
-                    />
+            {showLogoutAlert && (
+                <Alert
+                    message="You have been logged out."
+                    type="info"
+                    onClose={() => setShowLogoutAlert(false)}
+                />
             )}
-            
-            {
-                showLoginAlert && (
-                    <Alert 
-                        message={`Welcome, ${welcomeUser.username}!`}
-                        type="success" // can be 'success', 'error', 'warning', or 'info'
-                        onClose={() => setShowLoginAlert(false)} 
-                    />
+            {showLoginAlert && (
+                <Alert
+                    message={`Welcome, ${welcomeUser?.username || 'Guest'}!`}
+                    type="success"
+                    onClose={() => setShowLoginAlert(false)}
+                />
             )}
-            
+
             <h1>Equipment List</h1>
 
             {/* Filter inputs */}
@@ -126,26 +131,19 @@ const Dashboard = () => {
                 />
                 <button onClick={filterEquipment}>Filter</button>
                 <button onClick={fetchAllEquipment}>Clear Filter</button>
+                <button onClick={goToAddEquipment} className="add-equipment-button">Add Equipment</button>
             </div>
 
-            {/* Equipment list */}
-            <ul>
+            {/* Equipment grid */}
+            <div className="equipment-grid">
                 {equipment.map((item) => (
-                    <li key={item._id}>
-                        <h3>{item.name}</h3>
-                        <p>Type: {item.type}</p>
-                        <p>Status: {item.status}</p>
-                        <p>Resident ID: {item.residentID}</p>
-                        <p>Location: {item.location}</p>
-                    </li>
+                    <EquipmentCard key={item._id} item={item} />
                 ))}
-            </ul>
+            </div>
 
-          <button className='logout-button' onClick={handleLogout}>Logout</button>
-      </div>
-  
-  );
-    
+            <button className='logout-button' onClick={handleLogout}>Logout</button>
+        </div>
+    );
 };
 
 export default Dashboard;
