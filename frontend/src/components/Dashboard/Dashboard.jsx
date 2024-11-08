@@ -82,6 +82,7 @@ const Dashboard = () => {
             setEquipment(response.data.data);
         } catch (error) {
             console.error('Error filtering equipment:', error);
+            navigate('/500', { state: { message: 'Error filtering equipment' } });
         }
     };
 
