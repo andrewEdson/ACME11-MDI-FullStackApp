@@ -1,0 +1,41 @@
+.error-Page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    background-color: #f9f9f9f9;
+    color: #333;
+}
+
+.error-Page h1 {
+    font-size: 6rem;
+    color: #ff6b6b;
+    margin: 0;
+}
+
+.error-Page h2 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.error-Page p {
+    font-size: 1.2rem;
+    margin: 20px 0;
+    color: #666;
+}
+
+.error-Page button{
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.error-Page button:hover {
+    background-color: #0056b3;
+}
