@@ -9,11 +9,13 @@ const Error400 = ({customMessage}) => {
     const message = customMessage || location.state?.message || "There was a problem with the request you sent.";
 
     return (
-        <div className="error-page">
-            <h1>400</h1>
-            <h2>Bad Request</h2>
-            <p>{message}</p>
-            <button onClick={() => navigate(-1)}>Go Back</button>
+        <div className="error-Page">
+            <div className="error-box">
+                <h1>400</h1>
+                <h2>Bad Request</h2>
+                <p>{message}</p>
+                <button onClick={() => navigate(-1)}>Go Back</button>
+            </div>
         </div>
     );
 }

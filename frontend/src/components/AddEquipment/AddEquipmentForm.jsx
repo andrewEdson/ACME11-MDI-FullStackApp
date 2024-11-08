@@ -111,7 +111,7 @@ const handleSubmit = async (e) => {
     return (
         <div className="registration-page">
             <div className="logo-container-register">
-                <Link to="/"><img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="app-logo" /></Link>
+                <Link to="/dashboard"><img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="app-logo" /></Link>
             </div>
             {renderForm()} {/* Call the renderForm function to display the form */}
 

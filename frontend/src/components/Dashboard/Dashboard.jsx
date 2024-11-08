@@ -10,7 +10,7 @@ const Dashboard = () => {
     const { user, logout } = useContext(UserContext);
     const [welcomeUser, setWelcomeUser] = useState(user);
     const [equipment, setEquipment] = useState([]);
-    const [filters, setFilters] = useState({ residentID: '', location: '' });
+    const [filters, setFilters] = useState({ residentID: '', location: '', type: '' });
     const [showLoginAlert, setShowLoginAlert] = useState(true);
     const [showLogoutAlert, setShowLogoutAlert] = useState(false);
     const navigate = useNavigate();
@@ -64,6 +64,16 @@ const Dashboard = () => {
             setWelcomeUser(storedUser);
         }
     }, [user]);
+
+    // Fetch filtered equipment
+    const getAllEquipment = async () => {
+        try {
+            const response = await axios.get('http://localhost:5000/api/equipments/', { params: filters });
+            setEquipment(response.data.data);
+        } catch (error) {
+            console.error('Error getting all equipments. ', error);
+        }
+    };
 
     // Fetch filtered equipment
     const filterEquipment = async () => {
@@ -124,11 +134,19 @@ const Dashboard = () => {
                 />
                 <input
                     type="text"
+                    name="type"
+                    placeholder="Type"
+                    value={filters.type}
+                    onChange={handleInputChange}
+                />
+                <input
+                    type="text"
                     name="location"
                     placeholder="Location"
                     value={filters.location}
                     onChange={handleInputChange}
                 />
+                <button onClick={getAllEquipment}>Get All Equipments</button>
                 <button onClick={filterEquipment}>Filter</button>
                 <button onClick={fetchAllEquipment}>Clear Filter</button>
                 <button className='add-equipment' onClick={goToAddEquipment}>Add Equipment</button>

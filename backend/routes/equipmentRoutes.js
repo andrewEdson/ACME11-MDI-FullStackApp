@@ -19,15 +19,20 @@ router.get('/', async (req, res) => {
     }
 });
 
-// GET route to filter equipment by residentID and location
+// GET route to filter equipment by residentID, location, and type
 router.get('/filter', async (req, res) => {
     try {
-        const { residentID, location } = req.query;
+        const { residentID, location, type } = req.query;
         
+        // Create a filter object
         const filter = {};
-        if (residentID) filter.residentID = residentID;
-        if (location) filter.location = location;
+        //TODO: search for residentID may not work rn because it is saved as an objectID and not a string, so we need to convert it to a string
         
+        if (residentID) filter.residentID = { $regex: new RegExp(residentID, 'i') }; // Case-insensitive regex for residentID
+        if (location) filter.location = { $regex: new RegExp(location, 'i') }; // Case-insensitive regex for location
+        if (type) filter.type = { $regex: new RegExp(type, 'i') }; // Case-insensitive regex for type
+        
+        // Find equipment based on the filter
         const filteredEquipment = await Equipment.find(filter);
         
         res.status(200).json({
@@ -42,8 +47,8 @@ router.get('/filter', async (req, res) => {
 // POST route to add new equipment
 router.post('/addEquipment', async (req, res) =>{
     try{
-        const newEquipment = new Eqiupment(req.body);
-        const doesEquipmentExist = await Eqiupment.findOne({name: newEquipment.name}, 
+        const newEquipment = new Equipment(req.body);
+        const doesEquipmentExist = await Equipment.findOne({name: newEquipment.name}, 
                                                            {location: newEquipment.location}, 
                                                            {status: newEquipment.status});
         
