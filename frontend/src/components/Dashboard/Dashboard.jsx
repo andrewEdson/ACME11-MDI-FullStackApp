@@ -10,7 +10,7 @@ const Dashboard = () => {
     const { user, logout } = useContext(UserContext);
     const [welcomeUser, setWelcomeUser] = useState(user);
     const [equipment, setEquipment] = useState([]);
-    const [filters, setFilters] = useState({ residentID: '', location: '', type: '' });
+    const [filters, setFilters] = useState({ residentID: '', location: '', type: '', status: '' });
     const [showLoginAlert, setShowLoginAlert] = useState(true);
     const [showLogoutAlert, setShowLogoutAlert] = useState(false);
     const navigate = useNavigate();
@@ -137,6 +137,13 @@ const Dashboard = () => {
                     name="type"
                     placeholder="Type"
                     value={filters.type}
+                    onChange={handleInputChange}
+                />
+                <input
+                    type="text"
+                    name="status"
+                    placeholder="Status"
+                    value={filters.status}
                     onChange={handleInputChange}
                 />
                 <input

@@ -22,7 +22,7 @@ router.get('/', async (req, res) => {
 // GET route to filter equipment by residentID, location, and type
 router.get('/filter', async (req, res) => {
     try {
-        const { residentID, location, type } = req.query;
+        const { residentID, location, type, status } = req.query;
         
         // Create a filter object
         const filter = {};
@@ -31,6 +31,7 @@ router.get('/filter', async (req, res) => {
         if (residentID) filter.residentID = { $regex: new RegExp(residentID, 'i') }; // Case-insensitive regex for residentID
         if (location) filter.location = { $regex: new RegExp(location, 'i') }; // Case-insensitive regex for location
         if (type) filter.type = { $regex: new RegExp(type, 'i') }; // Case-insensitive regex for type
+        if (status) filter.status = { $regex: new RegExp(status, 'i') }; // Case-insensitive regex for status
         
         // Find equipment based on the filter
         const filteredEquipment = await Equipment.find(filter);

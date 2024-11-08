@@ -1,4 +1,20 @@
 /* Logo Container */
+/* nunito */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+body {
+    margin-left: 3%;
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    font-family: "Nunito", serif;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+
+}
+
+
+
 .dashboard-logo-container {
     width: 390px;
     height: 117px;
@@ -87,7 +103,7 @@
     border-radius: 8px;
     padding: 16px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    transition: box-shadow 0.3s;
+    transition: box-shadow 0.5s ease;
 }
 
 .equipment-card:hover {
