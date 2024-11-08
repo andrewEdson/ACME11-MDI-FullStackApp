@@ -2,18 +2,15 @@
 /* nunito */
 @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
 
-body {
+.dashboard-container{
     margin-left: 3%;
     font-family: 'Arial', sans-serif;
-    background-color: #f4f4f4;
+    background-color: transparent;
     font-family: "Nunito", serif;
     font-optical-sizing: auto;
     font-weight: 200;
     font-style: normal;
-
 }
-
-
 
 .dashboard-logo-container {
     width: 390px;
