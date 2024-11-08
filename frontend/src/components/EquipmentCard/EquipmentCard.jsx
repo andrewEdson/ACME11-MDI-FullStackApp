@@ -1,10 +1,10 @@
 import React from 'react';
 import './EquipmentCard.css';
 
-const EquipmentCard = ({ item }) => {
+const EquipmentCard = ({ item, onClick }) => {
 
     return(
-        <div className="equipment-card">
+        <div className="equipment-card" onClick={onClick}>
             <h3>{item.name}</h3>
             <p><strong>Type:</strong> {item.type}</p>
             <p><strong>Status:</strong> {item.status}</p>
