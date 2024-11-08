@@ -131,7 +131,7 @@ const Dashboard = () => {
                 />
                 <button onClick={filterEquipment}>Filter</button>
                 <button onClick={fetchAllEquipment}>Clear Filter</button>
-                <button onClick={goToAddEquipment} className="add-equipment-button">Add Equipment</button>
+                <button className='add-equipment' onClick={goToAddEquipment}>Add Equipment</button>
             </div>
 
             {/* Equipment grid */}

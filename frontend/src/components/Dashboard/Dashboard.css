@@ -107,17 +107,26 @@
     margin: 4px 0;
 }
 
-.add-equipment-button {
-    padding: 10px 15px;
-    margin-left: 10px;
-    background-color: #4CAF50; /* Green */
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
+button.add-equipment{
+    background-color: #4caf50;
 }
 
-.add-equipment-button:hover {
-    background-color: #45a049;
+button.add-equipment:hover{
+    background-color: #579659;
+}
+
+.dashboard-logo-image {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 221px;
+    height: 65.542px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.dashboard-logo-image    img {
+    width: 100%;
+    height: inherit;
+    object-fit: cover;
 }
