@@ -8,64 +8,64 @@ import {Link, useNavigate} from "react-router-dom";
 // Define the UserForm component
 const AddEquipmentForm = () => { 
 
-    const [equipment, setEquipment] = useState({
-        name: '',
-        type: '',
-        status: '',
-        location: '',
+const [equipment, setEquipment] = useState({
+    name: '',
+    type: '',
+    status: '',
+    location: '',
+});
+
+
+// State to manage success or failure messages after form submission
+const [message, setMessage] = useState('');
+const [messageType, setMessageType] = useState('');
+const navigate = useNavigate();
+
+
+// Function to handle changes in the input fields
+const handleChange = (e) => {
+    const {name, value} = e.target;
+    setEquipment({
+        ...equipment, // Keep the existing state
+        [name]: value, // Update only the field the user is interacting with
     });
+};
 
+const handleBack = () => {
+    navigate(-1);
+};
 
-    // State to manage success or failure messages after form submission
-    const [message, setMessage] = useState('');
-    const [messageType, setMessageType] = useState('');
-    const navigate = useNavigate();
+// Function to handle form submission
+const handleSubmit = async (e) => {
+    e.preventDefault(); // Prebent the page from reloading
 
-
-    // Function to handle changes in the input fields
-    const handleChange = (e) => {
-        const {name, value} = e.target;
-        setEquipment({
-            ...equipment, // Keep the existing state
-            [name]: value, // Update only the field the user is interacting with
-        });
-    };
-
-    const handleBack = () => {
-        navigate(-1);
-    };
-
-    // Function to handle form submission
-    const handleSubmit = async (e) => {
-        e.preventDefault(); // Prebent the page from reloading
-
-        try {
-            console.log("Form Data:", equipment);
-            // Use axios to send a POST request to the server
-            const response = await axios.post('http://localhost:5000/api/equipments/addEquipment', equipment);
-            
-            // Check if the request was successful (HTTP status 200)
-            if (response.status === 200) {
-                setMessage('Equipment added successfully');
-                setMessageType('success');
-                setTimeout(() => {
-                    window.location.reload(); // Redirect to the add equipment page
-                }, 2000);
-            } else {
-                setMessage('Failed to add equipment');
-                setMessageType('error');
-            }
-        } catch (error) {
-            console.error("Error adding equipment:", error);
-            if (error.response.status === 409) {
-                setMessage(`${error.response.data.error}`);
-                setMessageType('error');
-            } else {
-                setMessage('Failed to add equipment');
-                setMessageType('error');
-            }
+    try {
+        console.log("Form Data:", equipment);
+        // Use axios to send a POST request to the server
+        const response = await axios.post('http://localhost:5000/api/equipments/addEquipment', equipment);
+        
+        // Check if the request was successful (HTTP status 200)
+        if (response.status === 200 || response.status === 201) {
+            setMessage('Equipment added successfully');
+            setMessageType('success');
+            setTimeout(() => {
+                navigate("/dashboard") // Redirect to dashboard after 2 seconds
+            }, 2000);
+        } else {
+            setMessage('Failed to add equipment');
+            setMessageType('error');
+        }
+    } catch (error) {
+        console.error("Error adding equipment:", error);
+        if (error.response.status === 409) {
+            navigate("/409", {state: {error: error.response.data.message}});
+        } 
+        else 
+        {
+            navigate("/400", {state: {error: error.response.data.message}});
         }
     }; 
+};
 
     const renderForm = () => (
         <form className="register-box" onSubmit={handleSubmit}>
@@ -111,7 +111,7 @@ const AddEquipmentForm = () => {
     return (
         <div className="registration-page">
             <div className="logo-container-register">
-                <Link to="/"><img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="app-logo" /></Link>
+                <Link to="/dashboard"><img src="/assets/Milestone Decisions. Inc. mini-photo.png" alt="app-logo" /></Link>
             </div>
             {renderForm()} {/* Call the renderForm function to display the form */}
 
@@ -127,4 +127,4 @@ const AddEquipmentForm = () => {
 
 };
 
-export default AddEquipmentForm; // Export the AddEquipmentForm component
+export default AddEquipmentForm;

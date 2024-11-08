@@ -4,7 +4,6 @@ import axios from "axios";
 import "./PasswordResetForm.css";
 import InputField from "../InputField/InputField";
 import SubmitButton from "../SubmitButton/SubmitButton";
-// const User = require('../../User');
 
 const PasswordResetForm = () => {
     const [email, setEmail] = useState("");
@@ -46,8 +45,7 @@ const PasswordResetForm = () => {
                 setMessageType("error");
             }
             else {
-                setMessage("An error occurred. Please try again.");
-                setMessageType("error");
+                navigate("/400", {state: {error: error.response.data.message}});
             }
 
         }

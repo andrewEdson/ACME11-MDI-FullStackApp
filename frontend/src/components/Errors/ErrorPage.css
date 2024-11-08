@@ -1,0 +1,71 @@
+.error-Page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* The box that holds the main error content */
+.error-box {
+    padding: 20px 40px;
+    border: 3px solid #ff6b6b;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(171, 108, 108, 0.4);
+    animation: levitate 1.5s infinite ease-in-out;
+}
+
+.error-box h1 {
+    font-size: 6rem;
+    color: #ff6b6b;
+    margin: 0;
+}
+
+.error-box h2 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.error-box p {
+    font-size: 1.2rem;
+    margin: 20px 0;
+    color: #666;
+}
+
+.error-box button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    background-color: #007bff;
+}
+
+.error-box button:hover {
+    background-color: #0056b3;
+}
+
+/* specifically for 409 errors  */
+.e-409>.error-box{
+    border: 3px solid #d29f4c;
+    box-shadow: 0 8px 16px rgba(211, 160, 64, 0.522);
+}
+
+.e-409>.error-box h1 {
+    color: #fcbb52;
+}
+
+/* Animation for levitating effect */
+@keyframes levitate {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}

@@ -75,9 +75,7 @@ const RegisterForm = () => {
                 setMessageType('error');
             }
         } catch (error) {
-            // Handle any errors that occurred during the HTTP request
-            console.error('Error submitting form:', error);
-            setMessage('An error occurred. Please try again.');
+            navigate("/400", {state: {error: error.response.data.message}});
         }
     };
 

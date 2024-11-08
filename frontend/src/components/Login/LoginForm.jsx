@@ -71,8 +71,7 @@ const LoginForm = () => {
                 setMessage(error.response.data.message);
             } else
             {
-                // If there is no specific error message, set a generic error message
-                setMessage("An error occurred. Please try again.");
+                navigate("/400", {state: {error: error.response.data.message}});
             }
         }
     };
