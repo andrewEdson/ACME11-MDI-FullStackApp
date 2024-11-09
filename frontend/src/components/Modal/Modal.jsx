@@ -1,5 +1,6 @@
 import React from 'react';
 import './Modal.css';
+import StatusTag from '../StatusTag/StatusTag';
 
 const Modal = ({isOpen, onClose, equipment}) => {
     if(!isOpen) return null;
@@ -10,7 +11,7 @@ const Modal = ({isOpen, onClose, equipment}) => {
                 <button className="close-button" onClick={onClose}>X</button>
                 <h2>{equipment.name}</h2>
                 <p><strong>Type:</strong> {equipment.type}</p>
-                <p><strong>Status:</strong> {equipment.status}</p>
+                <p><strong>Status: </strong><StatusTag equipmentStatus={equipment.status}/></p>
                 <p><strong>Resident ID:</strong> {equipment.residentID}</p>
                 <p><strong>Location:</strong> {equipment.location}</p>
                 {/* additional notes */}
