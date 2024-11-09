@@ -105,6 +105,14 @@ const AddEquipmentForm = () => {
             </div>
 
             <InputField
+                label="Resident ID"
+                type="text"
+                name="residentID"
+                value={equipment.residentID}
+                onChange={handleChange}
+            />
+
+            <InputField
                 label="Location"
                 type="text"
                 name="location"
