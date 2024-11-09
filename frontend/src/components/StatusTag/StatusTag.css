@@ -1,0 +1,33 @@
+.status-tag{
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.status-tag:hover{
+    transform: scale(1.1); /* Scale up by 10% on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Add a slight shadow for depth */
+}
+
+.status-tag.available{
+    background-color: #28a745;
+}
+.status-tag.in-use{
+    background-color: #007bff;
+}
+.status-tag.maintenance{
+    background-color: #ffc107;
+}
+.status-tag.broken{
+    background-color: #dc3545;
+}
+.status-tag.reserved{
+    background-color: #6f42c1;
+}
+

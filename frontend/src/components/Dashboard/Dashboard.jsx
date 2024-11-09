@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import './Dashboard.css';
 import Alert from '../Alert/Alert';
 import EquipmentCard from '../EquipmentCard/EquipmentCard';
+import Modal from '../Modal/Modal';
 
 const Dashboard = () => {
     const { user, logout } = useContext(UserContext);
@@ -13,6 +14,7 @@ const Dashboard = () => {
     const [filters, setFilters] = useState({ residentID: '', location: '', type: '', status: '' });
     const [showLoginAlert, setShowLoginAlert] = useState(true);
     const [showLogoutAlert, setShowLogoutAlert] = useState(false);
+    const [selectedEquipment, setSelectedEquipment] = useState(null);
     const navigate = useNavigate();
 
     // Fetch all equipment function
@@ -44,6 +46,10 @@ const Dashboard = () => {
         logout();
         setShowLogoutAlert(true);
     };
+
+    const handleCardClick = (item) => {
+        setSelectedEquipment(item); // set selected equipment and open modal
+    }
 
     // Redirect to login after showing logout alert
     useEffect(() => {
@@ -163,11 +169,18 @@ const Dashboard = () => {
             {/* Equipment grid */}
             <div className="equipment-grid">
                 {equipment.map((item) => (
-                    <EquipmentCard key={item._id} item={item} />
+                    <EquipmentCard key={item._id} item={item} onClick={() => handleCardClick(item)} />
                 ))}
             </div>
 
             <button className='logout-button' onClick={handleLogout}>Logout</button>
+
+            {/* Render modal if equipment is selected */}
+            <Modal
+                isOpen={!!selectedEquipment}
+                onClose={()=> setSelectedEquipment(null)}
+                equipment={selectedEquipment}
+            />
         </div>
     );
 };
