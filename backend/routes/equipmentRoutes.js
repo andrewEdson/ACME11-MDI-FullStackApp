@@ -1,5 +1,7 @@
 const express = require('express');
 const Equipment = require('../models/Equipment');
+const mongoose = require('mongoose');
+
 
 const router = express.Router();
 
@@ -65,6 +67,32 @@ router.post('/addEquipment', async (req, res) =>{
         });
     } catch (error){
         res.status(400).json({error: 'Bad Request'});
+    }
+});
+
+// PUT route to update an existing equipment by ID
+router.put('/:id', async (req, res) => {
+    try {
+        const { id } = req.params; // Get the ID from the URL parameter
+
+        // Check if the provided ID is a valid MongoDB ObjectId
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: 'Invalid equipment ID format' });
+        }
+
+        // Find the equipment by ID and update it with the request body data
+        const updatedEquipment = await Equipment.findByIdAndUpdate(id, req.body, { new: true });
+
+        if (!updatedEquipment) {
+            return res.status(404).json({ error: 'Equipment not found' });
+        }
+
+        res.status(200).json({
+            message: `Equipment ${updatedEquipment.name} has been updated successfully`,
+            data: updatedEquipment,
+        });
+    } catch (error) {
+        res.status(500).json({ error: `Server Error: ${error.message}` });
     }
 });
 

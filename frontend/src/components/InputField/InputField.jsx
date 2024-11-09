@@ -1,10 +1,8 @@
 import React from "react";
-import "./InputField.css"
+import "./InputField.css";
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
-
-const InputField = ({label, type, name, value, onChange}) =>{
-
+const InputField = ({ label, type, name, value, onChange, options }) => {
     const [isPasswordVisible, setPasswordVisible] = React.useState(false);
 
     // Toggle password visibility
@@ -16,19 +14,29 @@ const InputField = ({label, type, name, value, onChange}) =>{
         <div className="input-field">
             <label>{label}</label>
             <div className="input-with-icon">
-                <input
-                    type={isPasswordVisible? "text": type}
-                    name= {name}
-                    value= {value}
-                    onChange={onChange}
-                    required
-                />
+                {type === "select" ? (
+                    <select name={name} value={value} onChange={onChange} required>
+                        {options && options.map((option, index) => (
+                            <option key={index} value={option.value}>
+                                {option.label}
+                            </option>
+                        ))}
+                    </select>
+                ) : (
+                    <input
+                        type={isPasswordVisible ? "text" : type}
+                        name={name}
+                        value={value}
+                        onChange={onChange}
+                        required
+                    />
+                )}
                 {/* Show eye icon only if input type is password */}
                 {type === "password" && (
                     <i
                         className={`fa ${isPasswordVisible ? "fa-eye-slash" : "fa-eye"}`}
                         onClick={togglePasswordVisibility}
-                        style={{cursor: "pointer", marginLeft: "10px"}}
+                        style={{ cursor: "pointer", marginLeft: "10px" }}
                         aria-hidden="true"
                     />
                 )}
