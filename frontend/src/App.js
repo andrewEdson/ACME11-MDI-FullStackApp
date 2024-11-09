@@ -7,6 +7,7 @@ import RegisterForm from './components/Register/RegisterForm';
 import Dashboard from './components/Dashboard/Dashboard';
 import PasswordResetForm from './components/PasswordReset/PasswordResetForm';
 import AddEquipmentForm from './components/AddEquipment/AddEquipmentForm';
+import EditEquipment from './components/EditEquipment/EditEquipment';
 import Error404 from './components/Errors/Error404';
 import Error400 from './components/Errors/Error400';
 import Error409 from './components/Errors/Error409';
@@ -39,7 +40,8 @@ function App() {
             {/* Route to add equipment */}
             <Route path="/add-equipment" element={<AddEquipmentForm />} />
 
-            {/* Route to view equipment */}
+            {/*  */}
+            <Route path="/edit-equipment/:id" element={<EditEquipment />} />
 
             {/* Route for 404 error -- not found */}
             <Route path="/404" element={<Error404 />} />
