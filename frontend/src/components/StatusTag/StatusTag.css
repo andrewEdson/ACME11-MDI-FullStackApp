@@ -1,33 +1,54 @@
-.status-tag{
+.status-tag {
     padding: 5px 10px;
     border-radius: 12px;
     font-size: 0.85rem;
+    font-weight: bold;
     color: #fff;
     text-transform: uppercase;
-    font-weight: bold;
     cursor: pointer;
     display: inline-block;
+    position: relative;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.status-tag:hover{
-    transform: scale(1.1); /* Scale up by 10% on hover */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Add a slight shadow for depth */
+.status-tag:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-.status-tag.available{
-    background-color: #28a745;
-}
-.status-tag.in-use{
-    background-color: #007bff;
-}
-.status-tag.maintenance{
-    background-color: #ffc107;
-}
-.status-tag.broken{
-    background-color: #dc3545;
-}
-.status-tag.reserved{
-    background-color: #6f42c1;
+/* Specific colors for each status */
+.status-tag.available { background-color: #28a745; }
+.status-tag.in-use { background-color: #007bff; }
+.status-tag.maintenance { background-color: #ffc107; color: #333; }
+.status-tag.broken { background-color: #dc3545; }
+.status-tag.reserved { background-color: #6f42c1; }
+
+.popover-content {
+    position: absolute;
+    top: 110%; /* Adjust as needed to position below the tag */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px 15px; /* Add padding for a presentable look */
+    width: auto; /* Auto width to fit content */
+    max-width: 200px; /* Set a maximum width for consistency */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    text-align: left;
+    font-size: 0.85rem;
+    color: #333;
 }
 
+/* Optional arrow styling */
+.popover-content::after {
+    content: "";
+    position: absolute;
+    top: -5px; /* Position closer to tag */
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent #ddd transparent;
+}

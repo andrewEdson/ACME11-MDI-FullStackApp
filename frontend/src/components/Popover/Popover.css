@@ -1,0 +1,38 @@
+/* Popover.css */
+.popover-container {
+    position: absolute;
+    z-index: 100;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+    width: 200px;
+}
+
+.popover-container.top {
+    transform: translateY(-100%);
+    bottom: 100%;
+}
+
+.popover-arrow {
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    position: absolute;
+    transform: rotate(45deg);
+    bottom: -5px;
+    left: 50%;
+    border-left: 1px solid #ddd;
+    border-top: 1px solid #ddd;
+}
+
+.popover-content h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.popover-content p {
+    margin: 5px 0 0;
+    font-size: 0.875rem;
+}
