@@ -16,9 +16,10 @@ const LoginForm = () => {
     // State for success/failure message
     const [message, setMessage] = useState('');
     const [messageType, setMessageType] = useState('');
+    const [failedAttempts, setFailedAttempts] = useState(0);
     const {setUser} = useContext(UserContext); // Get the setUser function from the UserContext
+    const navigate = useNavigate();
 
-    const navigate = useNavigate(); // Used for programmatic navigation
 
     // Function to handle input changes
     const handleChange = (e) => {
@@ -36,7 +37,6 @@ const LoginForm = () => {
 
         try
         {
-            console.log("Form Data:", credentials);
             // Make a POST request to login API
             const response = await axios.post("http://localhost:5000/api/users/login", credentials);
 
@@ -55,8 +55,7 @@ const LoginForm = () => {
                     navigate("/dashboard"); // Redirect to dashboard after 2 seconds
                 }, 2000);
 
-                console.log("User logged in:", response.data);
-                // Redirect logic if needed, e.g., redirect to a dashboard
+                setFailedAttempts(0); // Reset failed attempts
             }
             else {
                 setMessage("Login failed. Please check your username and/or password.");
@@ -66,12 +65,17 @@ const LoginForm = () => {
             console.error("Error logging in:", error);
             setMessageType("error");
 
-            // check if there's an error response with a specific message
-            if (error.response && error.response.data && error.response.data.message) {
+            if (error.response.status === 400 && error.response.data.error === 'Invalid password') {
+                setFailedAttempts(prev => prev + 1); // Increment failed attempts
+                if (failedAttempts >= 2) { // After 3 attempts
+                    setMessage("Invalid password. Please consider using the 'Forgot Password' link.");
+                } else {
+                    setMessage("Invalid password, try again.");
+                }
+            } else if (error.response.data.error) {
                 setMessage(error.response.data.message);
-            } else
-            {
-                navigate("/400", {state: {error: error.response.data.message}});
+            } else {
+                navigate("/400", { state: { error: error.response.data.message } });
             }
         }
     };
