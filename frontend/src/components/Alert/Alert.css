@@ -1,53 +1,81 @@
-
-.alert-container{
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* General alert styles */
+.alert-container {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 10vh;
-    z-index: 1000; /* above everyother component */
+    bottom: 20px;
+    right: 20px;
+    width: 250px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: slideIn 1s ease-out, fadeOut 10s ease-out forwards;
 }
 
-.alert {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-left: 25px;
-    padding-right: 25px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    margin: 10px 0;
-    border-radius: 8px;
-    font-size: 14px;
-    color: #fff;
-    width: fit-content;
+/* Alert types */
+.alert-info {
+    background-color: #007bff;
+    color: white;
 }
 
 .alert-success {
-    background-color: #4caf50;
-}
-
-.alert-error{
-    background-color: #f44336;
-}
-
-.alert-info {
-    background-color: #2196f3;
+    background-color: #28a745;
+    color: white;
 }
 
 .alert-warning {
-    background-color: #ff9800;
+    background-color: #ffc107;
+    color: #333;
 }
 
+.alert-error {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Close button */
 .alert-close {
     background: none;
     border: none;
-    color: #fff;
-    outline: none;
-    padding: 0 5px;
-    font-size: 20px;
+    color: inherit;
+    font-size: 1.2rem;
     cursor: pointer;
+    margin-left: auto;
+}
+
+/* Content styling */
+.alert-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.3;
+    }
+}
+
+/* Toast or Alert container with entry animation */
+.toast, .alert {
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Class for fade-out animation */
+.toast.fade-out, .alert.fade-out {
+    animation: fadeOut 0.3s ease-out forwards;
 }

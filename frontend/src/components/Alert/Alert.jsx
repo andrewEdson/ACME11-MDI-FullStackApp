@@ -1,13 +1,12 @@
 import React from 'react';
 import './Alert.css';
 
-const Alert = ({message, type, onClose}) => {
-
+const Alert = ({ message, type="info", onClose }) => {
     return (
-        <div className="alert-container">
-            <div className={`alert alert-${type}`}>
+        <div className={`alert-container alert-${type}`}>
+            <div className="alert-content">
                 <span>{message}</span>
-                <button className='alert-close' onClick={onClose}>&times;</button>
+                <button className="alert-close" onClick={onClose}>&times;</button>
             </div>
         </div>
     );
