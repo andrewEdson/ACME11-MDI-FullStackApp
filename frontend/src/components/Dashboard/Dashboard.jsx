@@ -146,13 +146,19 @@ const Dashboard = () => {
                     value={filters.type}
                     onChange={handleInputChange}
                 />
-                <input
-                    type="text"
+                {/* Dropdown for Status */}
+                <select
                     name="status"
-                    placeholder="Status"
                     value={filters.status}
                     onChange={handleInputChange}
-                />
+                >
+                    <option value="">Status</option>
+                    <option value="Available">Available</option>
+                    <option value="In Use">In Use</option>
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Broken">Broken</option>
+                    <option value="Reserved">Reserved</option>
+                </select>
                 <input
                     type="text"
                     name="location"
