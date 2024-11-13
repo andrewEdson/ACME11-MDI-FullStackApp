@@ -35,6 +35,8 @@ router.get('/filter', async (req, res) => {
         if (type) filter.type = { $regex: new RegExp(type, 'i') }; // Case-insensitive regex for type
         if (status) filter.status = { $regex: new RegExp(status, 'i') }; // Case-insensitive regex for status
         
+        // TODO: provide filtering by maintenance date soon.
+        
         // Find equipment based on the filter
         const filteredEquipment = await Equipment.find(filter);
         

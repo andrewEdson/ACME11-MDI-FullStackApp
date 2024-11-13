@@ -15,6 +15,8 @@ const EditEquipment = () => {
         status: equipmentData.status,
         location: equipmentData.location,
         residentID: equipmentData.residentID,
+        maintenanceDate: equipmentData.maintenanceDate || null,
+        notes: equipmentData.notes || "",
     });
 
     const [message, setMessage] = useState('');
