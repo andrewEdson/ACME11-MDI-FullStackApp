@@ -36,3 +36,14 @@
     color: #888;
     cursor: pointer;
 }
+
+.input-field.notes-field textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical; /* Allows the user to resize vertically */
+    box-sizing: border-box;
+}
+
