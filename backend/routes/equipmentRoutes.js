@@ -35,6 +35,8 @@ router.get('/filter', async (req, res) => {
         if (type) filter.type = { $regex: new RegExp(type, 'i') }; // Case-insensitive regex for type
         if (status) filter.status = { $regex: new RegExp(status, 'i') }; // Case-insensitive regex for status
         
+        // TODO: provide filtering by maintenance date soon.
+        
         // Find equipment based on the filter
         const filteredEquipment = await Equipment.find(filter);
         
@@ -54,9 +56,14 @@ router.post('/addEquipment', async (req, res) =>{
         const doesEquipmentExist = await Equipment.findOne({name: newEquipment.name}, 
                                                            {location: newEquipment.location}, 
                                                            {status: newEquipment.status});
+
+        const doesIDExist = await Equipment.findOne({residentID: newEquipment.residentID});
         
         if(doesEquipmentExist){
             return res.status(409).json({error: 'Equipment already exists. Please enter a new equipment.'});
+        }
+        if(doesIDExist){
+            return res.status(409).json({error: 'Resident already has an equipment. Please enter a new resident ID.'});
         }
 
         await newEquipment.save();
@@ -80,12 +87,28 @@ router.put('/:id', async (req, res) => {
             return res.status(400).json({ error: 'Invalid equipment ID format' });
         }
 
-        // Find the equipment by ID and update it with the request body data
-        const updatedEquipment = await Equipment.findByIdAndUpdate(id, req.body, { new: true });
-
-        if (!updatedEquipment) {
+        // Check if the equipment with the provided ID exists in the database
+        const existingEquipment = await Equipment.findById(id);
+        if (!existingEquipment) {
             return res.status(404).json({ error: 'Equipment not found' });
         }
+
+        // Optional: Check if any other equipment has the same residentID as the updated data
+        if (req.body.residentID) {
+            const duplicateResidentID = await Equipment.findOne({
+                residentID: req.body.residentID,
+                _id: { $ne: id } // Exclude the current equipment being updated
+            });
+            
+            if (duplicateResidentID) {
+                return res.status(409).json({
+                    error: `Another equipment (${duplicateResidentID.name}) is already assigned to this resident ID.`
+                });
+            }
+        }
+
+        // Update the equipment with the new data
+        const updatedEquipment = await Equipment.findByIdAndUpdate(id, req.body, { new: true });
 
         res.status(200).json({
             message: `Equipment ${updatedEquipment.name} has been updated successfully`,
@@ -95,5 +118,7 @@ router.put('/:id', async (req, res) => {
         res.status(500).json({ error: `Server Error: ${error.message}` });
     }
 });
+
+
 
 module.exports = router;

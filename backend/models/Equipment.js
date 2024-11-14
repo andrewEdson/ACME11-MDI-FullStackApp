@@ -7,10 +7,11 @@ const equipmentSchema = new mongoose.Schema({
                 type: String,
                 enum: ['Available', 'In Use', 'Maintenance', 'Broken', 'Reserved'], 
                 default: 'Available'},
-    maintenanceDate: {type: Date},
+    maintenanceDate: {type: String},
     // residentID: {type: mongoose.Schema.Types.ObjectId, ref: 'Resident'},
     residentID: {type: String},
-    location: {type: String, required: true}
+    location: {type: String, required: true},
+    notes: {type: String}
 });
 
 

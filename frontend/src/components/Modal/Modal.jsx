@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 
 const Modal = ({isOpen, onClose, equipment}) => {
     const navigate = useNavigate();
-    if(!isOpen) return null;
+    if(!isOpen || !equipment) return null;
 
 
     const handleEditClick= () => {
@@ -22,7 +22,14 @@ const Modal = ({isOpen, onClose, equipment}) => {
                 <p><strong>Status: </strong><StatusTag equipmentStatus={equipment.status}/></p>
                 <p><strong>Resident ID:</strong> {equipment.residentID}</p>
                 <p><strong>Location:</strong> {equipment.location}</p>
-                {/* additional notes */}
+                
+                {/* Conditionally render maintenanceDate and notes only in modal */}
+                {equipment.maintenanceDate && (
+                    <p><strong>Maintenance Date:</strong> {equipment.maintenanceDate}</p>
+                )}
+                {equipment.notes && (
+                    <p><strong>Notes:</strong> <u><b>{equipment.notes}</b></u></p>
+                )}
             </div>
         </div>
     );

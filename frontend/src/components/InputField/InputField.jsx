@@ -11,7 +11,7 @@ const InputField = ({ label, type, name, value, onChange, options }) => {
     };
 
     return (
-        <div className="input-field">
+        <div className={`input-field ${name === "notes" ? "notes-field" : ""}`}>
             <label>{label}</label>
             <div className="input-with-icon">
                 {type === "select" ? (
@@ -22,6 +22,14 @@ const InputField = ({ label, type, name, value, onChange, options }) => {
                             </option>
                         ))}
                     </select>
+                ) : name === "notes" ? (
+                    <textarea
+                        name={name}
+                        value={value}
+                        onChange={onChange}
+                        rows="4" // Adjust the rows as needed for more space
+                        placeholder="Enter any additional notes here"
+                    />
                 ) : (
                     <input
                         type={isPasswordVisible ? "text" : type}
