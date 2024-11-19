@@ -1,14 +1,18 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { UserContext } from '../Contexts/UserContext';
+import { ModeContext } from '../Contexts/ModeContext';
+
 import { useNavigate } from 'react-router-dom';
 import './Dashboard.css';
 import Alert from '../Alert/Alert';
 import EquipmentCard from '../EquipmentCard/EquipmentCard';
 import Modal from '../Modal/Modal';
 
+
 const Dashboard = () => {
     const { user, logout } = useContext(UserContext);
+    const [mode, setMode] = useContext(ModeContext);
     const [welcomeUser, setWelcomeUser] = useState(user);
     const [equipment, setEquipment] = useState([]);
     const [filters, setFilters] = useState({ residentID: '', location: '', type: '', status: '' });
@@ -16,6 +20,8 @@ const Dashboard = () => {
     const [showLogoutAlert, setShowLogoutAlert] = useState(false);
     const [selectedEquipment, setSelectedEquipment] = useState(null);
     const navigate = useNavigate();
+
+    
 
     // Fetch all equipment function
     const fetchAllEquipment = async () => {
@@ -105,6 +111,10 @@ const Dashboard = () => {
         navigate('/add-equipment');
     };
 
+    const handleModeChange = (event) => {
+        setMode(event.target.value);
+    };
+
     return (
         <div className="dashboard-container">
             <div className="dashboard-logo-container">
@@ -177,7 +187,11 @@ const Dashboard = () => {
                     <EquipmentCard key={item._id} item={item} onClick={() => handleCardClick(item)} />
                 ))}
             </div>
-
+            <label htmlFor="mode-select">Select Mode:</label>
+            <select id="mode-select" value={mode} onChange={handleModeChange}>
+                <option value="Manager">Manager</option>
+                <option value="User">User</option>
+            </select>
             <button className='logout-button' onClick={handleLogout}>Logout</button>
 
             {/* Render modal if equipment is selected */}
