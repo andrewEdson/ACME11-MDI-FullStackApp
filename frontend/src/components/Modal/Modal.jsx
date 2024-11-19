@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import './Modal.css';
 import StatusTag from '../StatusTag/StatusTag';
 import { useNavigate } from 'react-router-dom';
+import { ModeContext } from '../Contexts/ModeContext';
 
 const Modal = ({isOpen, onClose, equipment}) => {
     const navigate = useNavigate();
+    const [mode, setMode] = useContext(ModeContext);
     if(!isOpen || !equipment) return null;
 
 
@@ -16,7 +18,9 @@ const Modal = ({isOpen, onClose, equipment}) => {
         <div className="modal-overlay">
             <div className="modal-content" onClick={(e) => e.stopPropagation()} >
                 <button className="close-button" onClick={onClose}>X</button>
-                <button className="edit-button" onClick={handleEditClick}>Edit</button>
+                {mode === 'Manager' && (
+                    <button className="edit-button" onClick={handleEditClick}>Edit</button>
+                )}
                 <h2>{equipment.name}</h2>
                 <p><strong>Type:</strong> {equipment.type}</p>
                 <p><strong>Status: </strong><StatusTag equipmentStatus={equipment.status}/></p>
