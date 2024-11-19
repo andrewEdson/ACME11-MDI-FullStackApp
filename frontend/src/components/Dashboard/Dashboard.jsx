@@ -178,7 +178,9 @@ const Dashboard = () => {
                 <button onClick={getAllEquipment}>Get All Equipments</button>
                 <button onClick={filterEquipment}>Filter</button>
                 <button onClick={fetchAllEquipment}>Clear Filter</button>
-                <button className='add-equipment' onClick={goToAddEquipment}>Add Equipment</button>
+                {mode === 'Manager' && (
+                    <button className='add-equipment' onClick={goToAddEquipment}>Add Equipment</button>
+                )}
             </div>
 
             {/* Equipment grid */}
