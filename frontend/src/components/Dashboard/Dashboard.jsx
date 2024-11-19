@@ -22,9 +22,7 @@ const Dashboard = () => {
         try {
             const response = await axios.get('http://localhost:5000/api/equipments');
             setEquipment(response.data.data);
-            if (equipment.length !== 0) {
-                setWelcomeUser("storedUser");
-            }
+
         } catch (error) {
             console.error('Error fetching equipment:', error);
         }
