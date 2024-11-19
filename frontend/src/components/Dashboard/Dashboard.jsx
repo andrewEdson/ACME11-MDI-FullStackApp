@@ -63,6 +63,7 @@ const Dashboard = () => {
 
     // Check session storage for user on component mount
     useEffect(() => {
+        fetchAllEquipment();
         if (!user) {
             const storedUser = JSON.parse(sessionStorage.getItem("user"));
             setWelcomeUser(storedUser);
