@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { UserContext } from '../Contexts/UserContext';
 import { ModeContext } from '../Contexts/ModeContext';
@@ -189,7 +189,7 @@ const Dashboard = () => {
                     <EquipmentCard key={item._id} item={item} onClick={() => handleCardClick(item)} />
                 ))}
             </div>
-            <label htmlFor="mode-select">Select Mode:</label>
+            {/* Mode Selector */}
             <select id="mode-select" value={mode} onChange={handleModeChange}>
                 <option value="Manager">Manager</option>
                 <option value="User">User</option>
